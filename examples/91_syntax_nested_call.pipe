@@ -1,0 +1,6 @@
+step a(x: Text) -> Text
+step b(x: Text) -> Text
+
+pipeline nested(x: Text) {
+  let y = b(a(x))
+}

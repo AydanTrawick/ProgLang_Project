@@ -1,0 +1,119 @@
+"""Gemini (Vertex AI) wrapper with disk caching and token logging.
+
+Every call is cached on disk, keyed by sha256(prompt + model + schema +
+temperature), so re-running the benchmark costs $0 and gives identical
+results. Every call also appends a line to logs/tokens.jsonl.
+
+Setup (one time):
+    pip install google-genai
+    gcloud auth application-default login
+    export GOOGLE_CLOUD_PROJECT=your-project-id
+    export GOOGLE_CLOUD_LOCATION=us-central1
+    export GEMINI_MODEL=<a Flash-tier model ID from the Vertex AI docs>
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+ROOT = Path(__file__).resolve().parents[2]
+CACHE_DIR = ROOT / ".llm_cache"
+LOG_FILE = ROOT / "logs" / "tokens.jsonl"
+
+# Check the Vertex AI model list and set GEMINI_MODEL to the current Flash model.
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_TEMPERATURE = 0.1
+
+
+@dataclass
+class LLMResult:
+    text: str
+    prompt_tokens: int
+    output_tokens: int
+    cached: bool
+    model: str
+
+
+def _cache_key(prompt: str, model: str, schema: Optional[dict], temperature: float, system: Optional[str]) -> str:
+    blob = json.dumps(
+        {"prompt": prompt, "model": model, "schema": schema, "temperature": temperature, "system": system},
+        sort_keys=True,
+    )
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def _log(entry: dict) -> None:
+    LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with LOG_FILE.open("a") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
+_client = None
+
+
+def _get_client():
+    global _client
+    if _client is None:
+        from google import genai  # imported lazily so the parser works without it
+
+        _client = genai.Client(
+            vertexai=True,
+            project=os.environ["GOOGLE_CLOUD_PROJECT"],
+            location=os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1"),
+        )
+    return _client
+
+
+def generate(
+    prompt: str,
+    *,
+    system: Optional[str] = None,
+    response_schema: Optional[dict] = None,
+    model: str = DEFAULT_MODEL,
+    temperature: float = DEFAULT_TEMPERATURE,
+    tag: str = "",
+) -> LLMResult:
+    """Call Gemini. If response_schema (a JSON Schema dict) is given, the
+    output is constrained to JSON matching it (Condition b)."""
+    key = _cache_key(prompt, model, response_schema, temperature, system)
+    path = CACHE_DIR / f"{key}.json"
+
+    if path.exists():
+        data = json.loads(path.read_text())
+        _log({"ts": time.time(), "tag": tag, "model": model, "cached": True,
+              "prompt_tokens": data["prompt_tokens"], "output_tokens": data["output_tokens"]})
+        return LLMResult(**data, cached=True)
+
+    from google.genai import types
+
+    config = types.GenerateContentConfig(temperature=temperature, system_instruction=system)
+    if response_schema is not None:
+        config.response_mime_type = "application/json"
+        config.response_json_schema = response_schema
+
+    resp = _get_client().models.generate_content(model=model, contents=prompt, config=config)
+    usage = resp.usage_metadata
+    data = {
+        "text": resp.text or "",
+        "prompt_tokens": usage.prompt_token_count or 0,
+        "output_tokens": usage.candidates_token_count or 0,
+        "model": model,
+    }
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2))
+    _log({"ts": time.time(), "tag": tag, "model": model, "cached": False,
+          "prompt_tokens": data["prompt_tokens"], "output_tokens": data["output_tokens"]})
+    return LLMResult(**data, cached=False)
+
+
+if __name__ == "__main__":
+    # Smoke test:  python -m pipelang.llm.client
+    r = generate("Reply with exactly: hello pipelang", tag="smoke")
+    print(r)
+    r2 = generate("Reply with exactly: hello pipelang", tag="smoke")
+    print("second call cached:", r2.cached)

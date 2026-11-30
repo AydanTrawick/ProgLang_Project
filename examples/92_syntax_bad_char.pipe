@@ -1,0 +1,5 @@
+step summarize(doc: Text) -> Text
+pipeline p(doc: Text) {
+  let s = summarize(doc) retry 2
+  if s == 'yes' { return s }
+}

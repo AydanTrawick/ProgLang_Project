@@ -1,0 +1,19 @@
+# Summarize-and-critique loop with nested branching and not.
+type Draft { body: Text, word_count: Int }
+type Critique { score: Int, issues: List[Text], approved: Bool }
+
+step draft(topic: Text) -> Draft
+step critique(d: Draft) -> Critique
+step revise(d: Draft, c: Critique) -> Draft
+
+pipeline write(topic: Text) -> Draft {
+  let d = draft(topic)
+  let c = critique(d) retry 1
+  if not c.approved {
+    if c.score < 5 {
+      let d2 = revise(d, c) retry 2
+      return d2
+    }
+  }
+  return d
+}

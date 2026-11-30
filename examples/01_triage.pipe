@@ -1,0 +1,17 @@
+# Customer-support triage: summarize, then escalate angry messages.
+type Summary {
+  text: Text,
+  sentiment: Enum["positive", "neutral", "negative"]
+}
+type Ticket { id: Text, priority: Int }
+
+step summarize(doc: Text) -> Summary
+step escalate(doc: Text, reason: Text) -> Ticket
+
+pipeline triage(doc: Text) -> Text {
+  let s = summarize(doc) retry 2
+  if s.sentiment == "negative" {
+    escalate(doc, s.text) retry 1
+  }
+  return s.text
+}

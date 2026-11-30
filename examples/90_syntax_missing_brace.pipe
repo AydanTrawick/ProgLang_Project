@@ -1,0 +1,5 @@
+step summarize(doc: Text) -> Text
+
+pipeline broken(doc: Text) {
+  let s = summarize(doc)
+  return s

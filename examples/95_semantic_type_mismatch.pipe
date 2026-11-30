@@ -1,0 +1,14 @@
+# Parses fine (valid SYNTAX) -- but Phase 2's type checker must reject it:
+# classify expects an Invoice, but receives a Summary.
+type Summary { text: Text }
+type Invoice { vendor: Text }
+type Category { label: Text }
+
+step summarize(doc: Text) -> Summary
+step classify(inv: Invoice) -> Category
+
+pipeline bad(doc: Text) {
+  let s = summarize(doc)
+  let c = classify(s)
+  if c.label == "urgent" { return c }
+}

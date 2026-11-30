@@ -1,0 +1,18 @@
+# Invoice processing: extract fields, classify, branch on two conditions.
+type Invoice { vendor: Text, amount: Int, lines: List[Text] }
+type Category { label: Enum["travel", "software", "office", "other"], confidence: Int }
+
+step extract(pdf_text: Text) -> Invoice
+step classify(inv: Invoice) -> Category
+step flag_for_review(inv: Invoice) -> Bool
+
+pipeline process(pdf_text: Text) -> Category {
+  let inv = extract(pdf_text) retry 3
+  let cat = classify(inv)
+  if cat.confidence < 70 or (cat.label == "other" and inv.amount > 5000) {
+    flag_for_review(inv)
+  } else {
+    let ok = true
+  }
+  return cat
+}

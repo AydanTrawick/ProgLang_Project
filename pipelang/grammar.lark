@@ -1,0 +1,79 @@
+// =====================================================================
+// PipeLang grammar (EBNF, Lark syntax) -- typed LLM workflow DSL
+// Parsed with Lark's LALR(1) parser, which rejects ambiguous grammars,
+// so if this file loads, the grammar is unambiguous.
+// =====================================================================
+
+start: decl*
+
+?decl: type_decl
+     | step_decl
+     | pipeline_decl
+
+// ---------- Types -----------------------------------------------------
+// type Summary { text: Text, sentiment: Enum["positive","negative"] }
+type_decl: "type" NAME "{" field ("," field)* ","? "}"
+field: NAME ":" type_expr
+
+?type_expr: NAME                                  -> named_type
+          | "Enum" "[" STRING ("," STRING)* "]"   -> enum_type
+          | "List" "[" type_expr "]"              -> list_type
+
+// ---------- Steps (each step = one LLM call with a typed signature) ---
+// step summarize(doc: Text) -> Summary
+step_decl: "step" NAME "(" [params] ")" "->" type_expr
+params: param ("," param)*
+param: NAME ":" type_expr
+
+// ---------- Pipelines -------------------------------------------------
+// pipeline triage(doc: Text) -> Text { ... }
+pipeline_decl: "pipeline" NAME "(" [params] ")" ["->" type_expr] block
+block: "{" stmt* "}"
+
+?stmt: let_stmt
+     | call_stmt
+     | if_stmt
+     | return_stmt
+
+// Every step call is either bound to a name or used as a statement.
+// Calls cannot be nested inside other calls, so every edge in the
+// data-flow graph has a name (this keeps the DAG explicit).
+let_stmt: "let" NAME "=" call [retry]
+        | "let" NAME "=" atom                     -> let_value
+call_stmt: call [retry]
+if_stmt: "if" condition block ["else" block]
+return_stmt: "return" atom
+
+retry: "retry" INT
+call: NAME "(" [args] ")"
+args: atom ("," atom)*
+
+// ---------- Conditions (precedence: not > and > or) -------------------
+?condition: or_cond
+?or_cond: and_cond ("or" and_cond)*         -> or_expr
+?and_cond: not_cond ("and" not_cond)*       -> and_expr
+?not_cond: "not" not_cond                   -> not_expr
+         | comparison
+         | atom                             -> truthy
+         | "(" condition ")"
+comparison: atom COMP_OP atom
+
+// ---------- Atoms -----------------------------------------------------
+?atom: NAME ("." NAME)+                     -> field_access
+     | NAME                                 -> var
+     | STRING                               -> string_lit
+     | INT                                  -> int_lit
+     | "true"                               -> true_lit
+     | "false"                              -> false_lit
+
+COMP_OP: "==" | "!=" | "<=" | ">=" | "<" | ">"
+
+// ---------- Lexical ---------------------------------------------------
+NAME: /[A-Za-z_][A-Za-z0-9_]*/
+STRING: /"[^"\n]*"/
+COMMENT: /#[^\n]*/
+
+%import common.INT
+%import common.WS
+%ignore WS
+%ignore COMMENT
