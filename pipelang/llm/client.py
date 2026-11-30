@@ -7,6 +7,7 @@ results. Every call also appends a line to logs/tokens.jsonl.
 Setup (one time):
     pip install google-genai
     gcloud auth application-default login
+    # or, without GCP billing: export GEMINI_API_KEY=<key from aistudio.google.com>
     export GOOGLE_CLOUD_PROJECT=your-project-id
     export GOOGLE_CLOUD_LOCATION=us-central1
     export GEMINI_MODEL=<a Flash-tier model ID from the Vertex AI docs>
@@ -61,6 +62,14 @@ def _get_client():
     if _client is None:
         from google import genai  # imported lazily so the parser works without it
 
+        # Fallback: a Gemini API key from aistudio.google.com (no GCP billing needed).
+        api_key = os.environ.get("GEMINI_API_KEY")
+        if api_key and not os.environ.get("GOOGLE_CLOUD_PROJECT"):
+            _client = genai.Client(api_key=api_key)
+            return _client
+        if not os.environ.get("GOOGLE_CLOUD_PROJECT"):
+            raise ValueError("GOOGLE_CLOUD_PROJECT is not set. Run `gcloud auth application-default login` "
+                             "and `export GOOGLE_CLOUD_PROJECT=<your-project-id>` (see README).")
         _client = genai.Client(
             vertexai=True,
             project=os.environ["GOOGLE_CLOUD_PROJECT"],

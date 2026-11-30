@@ -1,0 +1,9 @@
+# Unsafe: retry 10 blows the cost budget (max 3), and the return type is wrong.
+type Summary { text: Text }
+
+step summarize(doc: Text) -> Summary
+
+pipeline p(doc: Text) -> Text {
+  let s = summarize(doc) retry 10
+  return s
+}

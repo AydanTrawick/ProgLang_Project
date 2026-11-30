@@ -1,0 +1,10 @@
+# Parses fine, but `s.mood` doesn't exist on Summary (the LLM hallucinated a field).
+type Summary { text: Text, sentiment: Enum["positive", "neutral", "negative"] }
+
+step summarize(doc: Text) -> Summary
+
+pipeline p(doc: Text) -> Text {
+  let s = summarize(doc)
+  if s.mood == "angry" { return s.text }
+  return s.text
+}
