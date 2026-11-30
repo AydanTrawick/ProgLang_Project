@@ -1,0 +1,14 @@
+# "angry" is not a possible sentiment, so this branch could never run.
+type Summary { text: Text, sentiment: Enum["positive", "neutral", "negative"] }
+type Ticket { id: Text, priority: Int }
+
+step summarize(doc: Text) -> Summary
+step escalate(doc: Text, reason: Text) -> Ticket
+
+pipeline triage(doc: Text) -> Text {
+  let s = summarize(doc)
+  if s.sentiment == "angry" {
+    escalate(doc, s.text)
+  }
+  return s.text
+}

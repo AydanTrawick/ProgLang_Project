@@ -61,6 +61,9 @@ def _get_client():
     if _client is None:
         from google import genai  # imported lazily so the parser works without it
 
+        if not os.environ.get("GOOGLE_CLOUD_PROJECT"):
+            raise ValueError("GOOGLE_CLOUD_PROJECT is not set. Run `gcloud auth application-default login` "
+                             "and `export GOOGLE_CLOUD_PROJECT=<your-project-id>` (see README).")
         _client = genai.Client(
             vertexai=True,
             project=os.environ["GOOGLE_CLOUD_PROJECT"],
