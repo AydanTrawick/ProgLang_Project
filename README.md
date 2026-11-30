@@ -88,6 +88,14 @@ python -m pipelang gen "..." --retries 3        # repair loop (Condition c)
 | E020_SCHEMA_INVALID (syntax) | Condition (b) JSON didn't validate against the AST schema |
 | E200_STEP_OUTPUT_INVALID (runtime) | A step's Gemini output never matched its type within its retry budget |
 
+## Gemini API key fallback (no GCP billing)
+```bash
+export GEMINI_API_KEY=<key from aistudio.google.com>
+export GEMINI_MODEL=gemini-2.5-flash
+python -m pipelang.llm.client
+```
+Used only when `GOOGLE_CLOUD_PROJECT` is unset; Vertex AI remains the default.
+
 ## Vertex AI setup (Person B)
 ```bash
 gcloud auth application-default login
