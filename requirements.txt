@@ -2,3 +2,4 @@ lark>=1.2
 pydantic>=2.6
 google-genai>=1.0
 pytest>=8
+mcp>=2.0,<3   # PipeLang MCP server (python -m pipelang.mcp_server)

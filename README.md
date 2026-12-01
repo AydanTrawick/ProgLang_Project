@@ -6,7 +6,7 @@ Gemini proposes a pipeline, and PipeLang verifies it before any tokens are spent
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q                      # 46 tests should pass (offline, no Gemini needed)
+pytest -q                      # 60 tests should pass (offline, no Gemini needed)
 ```
 
 ## Phase 1 demo commands
@@ -32,6 +32,36 @@ python -m pipelang gen "..." --retries 3        # repair loop (Condition c)
 ```
 `--input name=value` takes plain text, JSON (`n=5`, `flag=true`), or `@file.txt`.
 
+## Gemini CLI connector (MCP server)
+PipeLang also runs as an MCP server, so Gemini CLI (or any MCP client) can write, verify and run
+pipelines through tools. The project config is already in `.gemini/settings.json`.
+
+```bash
+source .venv/bin/activate && pip install -r requirements.txt   # Python 3.10+; Gemini CLI launches `python` from this venv
+export GEMINI_API_KEY=<key>          # or the Vertex AI variables below; only run/generate need them
+gemini                               # start Gemini CLI from the repo root, then type /mcp
+```
+`/mcp` should list **pipelang** as CONNECTED with 7 tools:
+
+| Tool | What it does | Gemini tokens |
+|---|---|---|
+| `pipelang_reference` | Language guide + every error code, so Gemini can write PipeLang itself | 0 |
+| `list_examples` | The programs in `examples/` | 0 |
+| `parse_program` | Source → Canonical AST, or syntax diagnostics | 0 |
+| `check_program` | Full verification; returns signatures or diagnostics with hints | 0 |
+| `graph_program` | Verified program → Graphviz DOT | 0 |
+| `run_program` | Verify, then execute on Gemini (rejected programs spend 0 tokens) | yes |
+| `generate_program` | English → Gemini writes PipeLang → verify, with the repair loop (`retries` 0–3) | yes |
+
+Every tool takes `source` (program text) or `file` (a `.pipe` path, e.g. `examples/01_triage.pipe`).
+Try: *"Write a PipeLang pipeline that summarizes a review and flags it if it mentions a refund. Check it, fix any errors, then run it on: 'I want my money back.'"*
+
+Notes:
+- Gemini CLI hides `*KEY*`/`*TOKEN*`/`*CREDENTIAL*` variables from MCP servers unless they are listed in the server's `env`, which is why `.gemini/settings.json` passes them through. Unset ones arrive as empty strings, and the client falls back to its defaults.
+- `trust` is `false`, so Gemini CLI asks before each tool call. That matters for `run_program`/`generate_program`, which spend tokens.
+- Other clients use the same command: `python -m pipelang.mcp_server` (stdio), started from the repo root.
+- Tests: `tests/test_mcp_server.py` drives every tool through the real MCP protocol with a fake Gemini (offline).
+
 ## Layout
 | Path | What it is | Owner |
 |---|---|---|
@@ -43,6 +73,7 @@ python -m pipelang gen "..." --retries 3        # repair loop (Condition c)
 | `pipelang/runtime.py` | Executor (each step runs on Gemini with `response_schema` = its return type) and program generation for Conditions (a)/(b)/(c) | B |
 | `pipelang/graph.py` | Compiles a verified pipeline to a Graphviz DAG | B |
 | `pipelang/llm/client.py` | Gemini on Vertex with a disk cache and token log | B |
+| `pipelang/mcp_server.py` | MCP server: PipeLang tools for Gemini CLI (config in `.gemini/settings.json`) | B |
 | `examples/` | 3 valid programs, 3 syntax errors (90–92), 4 semantic errors (95–98) | A |
 
 ## Language design decisions (rationale for the slides)

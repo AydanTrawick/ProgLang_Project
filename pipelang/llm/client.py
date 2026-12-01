@@ -27,7 +27,8 @@ CACHE_DIR = ROOT / ".llm_cache"
 LOG_FILE = ROOT / "logs" / "tokens.jsonl"
 
 # Check the Vertex AI model list and set GEMINI_MODEL to the current Flash model.
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+# `or` (not a .get default) so an empty value, e.g. from an MCP config's unset "$GEMINI_MODEL", falls back too.
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
 DEFAULT_TEMPERATURE = 0.1
 
 
@@ -73,7 +74,7 @@ def _get_client():
         _client = genai.Client(
             vertexai=True,
             project=os.environ["GOOGLE_CLOUD_PROJECT"],
-            location=os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1"),
+            location=os.environ.get("GOOGLE_CLOUD_LOCATION") or "us-central1",
         )
     return _client
 

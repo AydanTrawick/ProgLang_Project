@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "pipelang": {
+      "command": "python",
+      "args": ["-m", "pipelang.mcp_server"],
+      "cwd": ".",
+      "env": {
+        "GEMINI_API_KEY": "$GEMINI_API_KEY",
+        "GEMINI_MODEL": "$GEMINI_MODEL",
+        "GOOGLE_CLOUD_PROJECT": "$GOOGLE_CLOUD_PROJECT",
+        "GOOGLE_CLOUD_LOCATION": "$GOOGLE_CLOUD_LOCATION",
+        "GOOGLE_APPLICATION_CREDENTIALS": "$GOOGLE_APPLICATION_CREDENTIALS"
+      },
+      "timeout": 120000,
+      "trust": false
+    }
+  }
+}
