@@ -1,0 +1,13 @@
+type Summary { text: Text, sentiment: Enum["positive", "neutral", "negative"] }
+type Ticket { id: Text, priority: Int }
+
+step summarize(email: Text) -> Summary
+step open_ticket(email: Text, reason: Text) -> Ticket
+
+pipeline process_email(email: Text) -> Text {
+  let s = summarize(email) retry 2
+  if s.sentiment == "negative" {
+    open_ticket(email, s.text) retry 1
+  }
+  return s.text
+}
