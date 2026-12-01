@@ -110,6 +110,20 @@ def _rejected(diags: list[Diagnostic], source: Optional[str], **extra) -> dict[s
             "error_count": len(diags), "diagnostics": _diags(diags, source), **extra}
 
 
+def _gemini_error(e: Exception) -> ToolError:
+    """Turn a Google auth/API failure into a message the agent can act on."""
+    name = type(e).__name__
+    msg = str(e).splitlines()[0][:400] if str(e) else name
+    hint = ""
+    if name == "DefaultCredentialsError":
+        hint = " Fix: run `gcloud auth application-default login`, then restart the CLI."
+    elif "404" in msg or "NOT_FOUND" in msg:
+        hint = " Fix: check GEMINI_MODEL and GOOGLE_CLOUD_LOCATION (gemini-3.5-flash needs `global`, `us` or `eu`)."
+    elif "403" in msg or "PERMISSION_DENIED" in msg:
+        hint = " Fix: enable the Vertex AI API (`gcloud services enable aiplatform.googleapis.com`) and check billing."
+    return ToolError(f"Gemini call failed ({name}): {msg}.{hint}")
+
+
 # ---------------------------------------------------------------- tools
 @mcp.tool(annotations=READ_ONLY, structured_output=True)
 def pipelang_reference() -> dict[str, Any]:
@@ -201,6 +215,8 @@ def run_program(inputs: dict[str, Any], source: Optional[str] = None, file: Opti
         return {"ok": False, "status": "runtime_error", "diagnostics": _diags(e.diagnostics, src)}
     except (ValueError, KeyError) as e:   # missing inputs, unknown pipeline, Gemini not configured
         raise ToolError(str(e)) from None
+    except Exception as e:                # Google auth / API errors
+        raise _gemini_error(e) from None
     return {
         "ok": True, "status": "executed", "result": result,
         "trace": [{k: e.get(k) for k in ("step", "inputs", "output", "attempts", "cached")}
@@ -222,6 +238,8 @@ def generate_program(request: str, condition: Literal["a", "b"] = "a", retries: 
         res = gen(request, condition=condition, max_retries=max(0, retries), llm=LLM_OVERRIDE)
     except (ValueError, KeyError) as e:   # e.g. Gemini credentials not configured
         raise ToolError(str(e)) from None
+    except Exception as e:                # Google auth / API errors
+        raise _gemini_error(e) from None
     attempts = [{"source": a.source,
                  "diagnostics": _diags(a.diagnostics, a.source if condition == "a" else None)}
                 for a in res.attempts]
@@ -243,6 +261,8 @@ def generate_program(request: str, condition: Literal["a", "b"] = "a", retries: 
             out["run"] = {"ok": False, "diagnostics": _diags(e.diagnostics)}
         except (ValueError, KeyError) as e:
             out["run"] = {"ok": False, "error": str(e)}
+        except Exception as e:
+            out["run"] = {"ok": False, "error": str(_gemini_error(e))}
     return out
 
 

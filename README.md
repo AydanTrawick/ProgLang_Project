@@ -6,7 +6,7 @@ Gemini proposes a pipeline, and PipeLang verifies it before any tokens are spent
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q                      # 60 tests should pass (offline, no Gemini needed)
+pytest -q                      # 62 tests should pass (offline, no Gemini needed)
 ```
 
 ## Phase 1 demo commands
@@ -32,16 +32,19 @@ python -m pipelang gen "..." --retries 3        # repair loop (Condition c)
 ```
 `--input name=value` takes plain text, JSON (`n=5`, `flag=true`), or `@file.txt`.
 
-## Gemini CLI connector (MCP server)
-PipeLang also runs as an MCP server, so Gemini CLI (or any MCP client) can write, verify and run
-pipelines through tools. The project config is already in `.gemini/settings.json`.
+## Antigravity CLI connector (MCP server)
+PipeLang runs as an MCP server, so Antigravity CLI (`agy`, which replaced Gemini CLI) or any MCP
+client can write, verify and run pipelines through tools.
 
 ```bash
-source .venv/bin/activate && pip install -r requirements.txt   # Python 3.10+; Gemini CLI launches `python` from this venv
-export GEMINI_API_KEY=<key>          # or the Vertex AI variables below; only run/generate need them
-gemini                               # start Gemini CLI from the repo root, then type /mcp
+source .venv/bin/activate && pip install -r requirements.txt     # Python 3.10+
+gcloud auth application-default login --project YOUR_PROJECT_ID  # Vertex AI credentials (ADC)
+gcloud services enable aiplatform.googleapis.com --project YOUR_PROJECT_ID
+python scripts/setup_antigravity_mcp.py --project YOUR_PROJECT_ID  # writes .agents/mcp_config.json
+agy                                                               # from the repo root, then type /mcp
 ```
-`/mcp` should list **pipelang** as CONNECTED with 7 tools:
+`/mcp` should show **pipelang** as active with 7 tools. Legacy Gemini CLI users: `.gemini/settings.json`
+has the equivalent config.
 
 | Tool | What it does | Gemini tokens |
 |---|---|---|
@@ -57,9 +60,10 @@ Every tool takes `source` (program text) or `file` (a `.pipe` path, e.g. `exampl
 Try: *"Write a PipeLang pipeline that summarizes a review and flags it if it mentions a refund. Check it, fix any errors, then run it on: 'I want my money back.'"*
 
 Notes:
-- Gemini CLI hides `*KEY*`/`*TOKEN*`/`*CREDENTIAL*` variables from MCP servers unless they are listed in the server's `env`, which is why `.gemini/settings.json` passes them through. Unset ones arrive as empty strings, and the client falls back to its defaults.
-- `trust` is `false`, so Gemini CLI asks before each tool call. That matters for `run_program`/`generate_program`, which spend tokens.
-- Other clients use the same command: `python -m pipelang.mcp_server` (stdio), started from the repo root.
+- `.agents/mcp_config.json` holds machine-specific paths, so it's gitignored. Re-run the setup script after moving the repo or recreating the venv.
+- Defaults: model `gemini-3.5-flash`, location `global` (gemini-2.5-flash was retired on Vertex AI in Oct 2026; 3.5 Flash is served from `global`, `us` and `eu`, not `us-central1`).
+- Google auth/API failures come back as readable tool errors with a fix hint (e.g. "run `gcloud auth application-default login`").
+- Other MCP clients use the same command: `python -m pipelang.mcp_server` (stdio), started from the repo root.
 - Tests: `tests/test_mcp_server.py` drives every tool through the real MCP protocol with a fake Gemini (offline).
 
 ## Layout
@@ -73,7 +77,8 @@ Notes:
 | `pipelang/runtime.py` | Executor (each step runs on Gemini with `response_schema` = its return type) and program generation for Conditions (a)/(b)/(c) | B |
 | `pipelang/graph.py` | Compiles a verified pipeline to a Graphviz DAG | B |
 | `pipelang/llm/client.py` | Gemini on Vertex with a disk cache and token log | B |
-| `pipelang/mcp_server.py` | MCP server: PipeLang tools for Gemini CLI (config in `.gemini/settings.json`) | B |
+| `pipelang/mcp_server.py` | MCP server: PipeLang tools for Antigravity CLI / Gemini CLI | B |
+| `scripts/setup_antigravity_mcp.py` | Writes `.agents/mcp_config.json` for `agy` | B |
 | `examples/` | 3 valid programs, 3 syntax errors (90–92), 4 semantic errors (95–98) | A |
 
 ## Language design decisions (rationale for the slides)
@@ -122,7 +127,7 @@ Notes:
 ## Gemini API key fallback (no GCP billing)
 ```bash
 export GEMINI_API_KEY=<key from aistudio.google.com>
-export GEMINI_MODEL=gemini-2.5-flash
+export GEMINI_MODEL=gemini-3.5-flash
 python -m pipelang.llm.client
 ```
 Used only when `GOOGLE_CLOUD_PROJECT` is unset; Vertex AI remains the default.
@@ -131,8 +136,8 @@ Used only when `GOOGLE_CLOUD_PROJECT` is unset; Vertex AI remains the default.
 ```bash
 gcloud auth application-default login
 export GOOGLE_CLOUD_PROJECT=your-project-id
-export GOOGLE_CLOUD_LOCATION=us-central1
-export GEMINI_MODEL=<current Flash model ID from the Vertex AI docs>
+export GOOGLE_CLOUD_LOCATION=global
+export GEMINI_MODEL=gemini-3.5-flash
 python -m pipelang.llm.client      # smoke test: the 2nd call should print cached: True
 ```
 Add `.llm_cache/` and `logs/` to `.gitignore` if you don't want to commit them. Committing the cache does make the benchmark reproducible for graders, though.

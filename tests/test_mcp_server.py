@@ -143,3 +143,21 @@ def test_reference_and_examples():
     assert "pipeline" in ref["guide"] and any(c["code"].startswith("E112") for c in ref["error_codes"])
     ex = call("list_examples")
     assert any(e["file"] == "examples/01_triage.pipe" for e in ex["examples"])
+
+
+def test_google_errors_reach_the_agent(monkeypatch):
+    class DefaultCredentialsError(Exception):
+        pass
+
+    def broken_llm(prompt, **kw):
+        raise DefaultCredentialsError("Your default credentials were not found.")
+    monkeypatch.setattr(srv, "LLM_OVERRIDE", broken_llm)
+    msg = call_error("run_program", source=TRIAGE, inputs={"doc": "x"})
+    assert "DefaultCredentialsError" in msg and "application-default login" in msg
+
+
+def test_client_ignores_unexpanded_env(monkeypatch):
+    from pipelang.llm import client
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "$GOOGLE_CLOUD_PROJECT")
+    monkeypatch.setenv("GEMINI_MODEL", "")
+    assert client._env("GOOGLE_CLOUD_PROJECT") is None and client._env("GEMINI_MODEL") is None

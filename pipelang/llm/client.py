@@ -9,8 +9,8 @@ Setup (one time):
     gcloud auth application-default login
     # or, without GCP billing: export GEMINI_API_KEY=<key from aistudio.google.com>
     export GOOGLE_CLOUD_PROJECT=your-project-id
-    export GOOGLE_CLOUD_LOCATION=us-central1
-    export GEMINI_MODEL=<a Flash-tier model ID from the Vertex AI docs>
+    export GOOGLE_CLOUD_LOCATION=global          # gemini-3.5-flash is served from global/us/eu
+    export GEMINI_MODEL=gemini-3.5-flash
 """
 from __future__ import annotations
 
@@ -27,8 +27,17 @@ CACHE_DIR = ROOT / ".llm_cache"
 LOG_FILE = ROOT / "logs" / "tokens.jsonl"
 
 # Check the Vertex AI model list and set GEMINI_MODEL to the current Flash model.
-# `or` (not a .get default) so an empty value, e.g. from an MCP config's unset "$GEMINI_MODEL", falls back too.
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
+def _env(name: str) -> Optional[str]:
+    """Read an env var, treating empty values and unexpanded "$VAR" placeholders as unset.
+    MCP clients can pass either one when a referenced variable isn't defined."""
+    v = os.environ.get(name, "").strip()
+    return None if not v or v.startswith("$") else v
+
+
+# gemini-2.5-flash was retired on Vertex AI (Oct 2026). gemini-3.5-flash is served from the
+# `global` location (and the `us` / `eu` multi-regions), not us-central1.
+DEFAULT_MODEL = _env("GEMINI_MODEL") or "gemini-3.5-flash"
+DEFAULT_LOCATION = "global"
 DEFAULT_TEMPERATURE = 0.1
 
 
@@ -64,17 +73,17 @@ def _get_client():
         from google import genai  # imported lazily so the parser works without it
 
         # Fallback: a Gemini API key from aistudio.google.com (no GCP billing needed).
-        api_key = os.environ.get("GEMINI_API_KEY")
-        if api_key and not os.environ.get("GOOGLE_CLOUD_PROJECT"):
+        api_key = _env("GEMINI_API_KEY")
+        if api_key and not _env("GOOGLE_CLOUD_PROJECT"):
             _client = genai.Client(api_key=api_key)
             return _client
-        if not os.environ.get("GOOGLE_CLOUD_PROJECT"):
+        if not _env("GOOGLE_CLOUD_PROJECT"):
             raise ValueError("GOOGLE_CLOUD_PROJECT is not set. Run `gcloud auth application-default login` "
                              "and `export GOOGLE_CLOUD_PROJECT=<your-project-id>` (see README).")
         _client = genai.Client(
             vertexai=True,
-            project=os.environ["GOOGLE_CLOUD_PROJECT"],
-            location=os.environ.get("GOOGLE_CLOUD_LOCATION") or "us-central1",
+            project=_env("GOOGLE_CLOUD_PROJECT"),
+            location=_env("GOOGLE_CLOUD_LOCATION") or DEFAULT_LOCATION,
         )
     return _client
 
