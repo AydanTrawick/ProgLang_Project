@@ -103,7 +103,7 @@ def test_generate_condition_b_json_ast():
     ast_json = parse(GOOD).model_dump_json()
     llm = FakeLLM(ast_json)
     res = generate_program("triage", "b", llm=llm)
-    assert res.ok and "$defs" in llm.calls[0]["response_schema"]
+    assert res.ok and "decls" in llm.calls[0]["response_schema"]["properties"]
 
 
 def test_condition_b_schema_error_is_a_diagnostic():

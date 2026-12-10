@@ -225,40 +225,41 @@ GEN_SYSTEM_B = GEN_SYSTEM + "\nAnswer with the program's abstract syntax tree as
 
 
 def gemini_ast_schema() -> dict:
-    """The Canonical AST's JSON Schema, adapted to what Gemini's structured output accepts.
+    """A flattened, depth-bounded JSON Schema of the Canonical AST for Gemini's structured output.
 
-    Gemini rejects recursive schemas ("ref loops") unless every loop passes through an optional
-    property or a possibly-empty array. The AST is recursive (If -> statements -> If, Not -> Condition),
-    so properties that reference other nodes are made optional here; Pydantic still enforces the full
-    model when the JSON is hydrated, so nothing is weakened on our side. Source spans, defaults,
-    titles and the discriminator keyword are dropped; `kind` stays required on every node.
+    Gemini rejects the full recursive AST schema twice over: first for its reference loops, then,
+    with the loops made optional, because the constraint "has too many states for serving". This
+    version has no $refs and no object unions: each node category is one object whose `kind` enum
+    selects the variant, with the variant fields optional. Nesting is bounded: one level of
+    and/or/not, and if-statements only at the top of a pipeline body. Everything Gemini returns is
+    still validated against the full Pydantic model, so nothing is weakened on our side.
     """
-    import copy
+    S, I = {"type": "string"}, {"type": "integer"}
+    strs = {"type": "array", "items": S}
 
-    def has_ref(x) -> bool:
-        if isinstance(x, dict):
-            return "$ref" in x or any(has_ref(v) for v in x.values())
-        if isinstance(x, list):
-            return any(has_ref(v) for v in x)
-        return False
+    def obj(props, kinds):
+        return {"type": "object", "properties": {"kind": {"type": "string", "enum": kinds}, **props}, "required": ["kind"]}
 
-    def walk(x):
-        if isinstance(x, list):
-            return [walk(v) for v in x]
-        if not isinstance(x, dict):
-            return x
-        x = {("anyOf" if k == "oneOf" else k): walk(v) for k, v in x.items()
-             if k not in ("discriminator", "default", "title", "minItems")}
-        if "const" in x:
-            x["enum"] = [x.pop("const")]
-        props = x.get("properties")
-        if isinstance(props, dict):
-            props.pop("span", None)
-            req = set(x.get("required", [])) | ({"kind"} if "kind" in props else set())
-            x["required"] = [k for k in props if k in req and (k == "kind" or not has_ref(props[k]))]
-        return x
-
-    return walk(copy.deepcopy(A.Program.model_json_schema()))
+    atom_props = {"name": S, "base": S, "path": strs, "value": S}
+    atom = obj(atom_props, ["var", "field_access", "string", "int", "bool"])
+    value = obj({**atom_props, "step": S, "args": {"type": "array", "items": atom}},
+                ["call", "var", "field_access", "string", "int", "bool"])
+    call = obj({"step": S, "args": {"type": "array", "items": atom}}, ["call"])
+    simple_type = obj({"name": S, "values": strs}, ["named_type", "enum_type"])
+    type_expr = obj({"name": S, "values": strs, "item": simple_type}, ["named_type", "enum_type", "list_type"])
+    cmp_props = {"op": {"type": "string", "enum": ["==", "!=", "<", "<=", ">", ">="]}, "left": atom, "right": atom, "value": atom}
+    cond0 = obj(cmp_props, ["compare", "truthy"])
+    cond1 = obj({**cmp_props, "operands": {"type": "array", "items": cond0}, "operand": cond0},
+                ["compare", "truthy", "and", "or", "not"])
+    stmt_props = {"name": S, "value": value, "call": call, "retry": I}
+    stmt0 = obj(stmt_props, ["let", "call_stmt", "return"])
+    stmt1 = obj({**stmt_props, "condition": cond1, "then_body": {"type": "array", "items": stmt0},
+                 "else_body": {"type": "array", "items": stmt0}}, ["let", "call_stmt", "return", "if"])
+    named = lambda: {"type": "object", "properties": {"name": S, "type": type_expr}, "required": ["name", "type"]}
+    decl = obj({"name": S, "fields": {"type": "array", "items": named()}, "params": {"type": "array", "items": named()},
+                "returns": type_expr, "body": {"type": "array", "items": stmt1}},
+               ["type_decl", "step_decl", "pipeline_decl"])
+    return {"type": "object", "properties": {"decls": {"type": "array", "items": decl}}, "required": ["decls"]}
 
 
 def _strip_fences(text: str) -> str:
