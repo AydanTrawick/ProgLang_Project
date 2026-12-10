@@ -224,6 +224,43 @@ GEN_SYSTEM_A = GEN_SYSTEM + "\nAnswer with ONLY the PipeLang program text: no ex
 GEN_SYSTEM_B = GEN_SYSTEM + "\nAnswer with the program's abstract syntax tree as JSON matching the given schema."
 
 
+def gemini_ast_schema() -> dict:
+    """The Canonical AST's JSON Schema, adapted to what Gemini's structured output accepts.
+
+    Gemini rejects recursive schemas ("ref loops") unless every loop passes through an optional
+    property or a possibly-empty array. The AST is recursive (If -> statements -> If, Not -> Condition),
+    so properties that reference other nodes are made optional here; Pydantic still enforces the full
+    model when the JSON is hydrated, so nothing is weakened on our side. Source spans, defaults,
+    titles and the discriminator keyword are dropped; `kind` stays required on every node.
+    """
+    import copy
+
+    def has_ref(x) -> bool:
+        if isinstance(x, dict):
+            return "$ref" in x or any(has_ref(v) for v in x.values())
+        if isinstance(x, list):
+            return any(has_ref(v) for v in x)
+        return False
+
+    def walk(x):
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        if not isinstance(x, dict):
+            return x
+        x = {("anyOf" if k == "oneOf" else k): walk(v) for k, v in x.items()
+             if k not in ("discriminator", "default", "title", "minItems")}
+        if "const" in x:
+            x["enum"] = [x.pop("const")]
+        props = x.get("properties")
+        if isinstance(props, dict):
+            props.pop("span", None)
+            req = set(x.get("required", [])) | ({"kind"} if "kind" in props else set())
+            x["required"] = [k for k in props if k in req and (k == "kind" or not has_ref(props[k]))]
+        return x
+
+    return walk(copy.deepcopy(A.Program.model_json_schema()))
+
+
 def _strip_fences(text: str) -> str:
     m = re.search(r"```[a-zA-Z]*\n(.*?)```", text, re.S)
     return (m.group(1) if m else text).strip()
@@ -279,7 +316,7 @@ def generate_program(request: str, condition: Literal["a", "b"] = "a",
     llm = llm or _default_llm()
     max_retries = min(max_retries, MAX_RETRIES)
     system = GEN_SYSTEM_A if condition == "a" else GEN_SYSTEM_B
-    schema = A.Program.model_json_schema() if condition == "b" else None
+    schema = gemini_ast_schema() if condition == "b" else None
     res = GenResult(condition=condition, program=None, attempts=[])
     prompt = f"Write a PipeLang program for this request:\n{request}"
 
