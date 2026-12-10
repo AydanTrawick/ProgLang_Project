@@ -33,8 +33,27 @@
   "workflow": "extraction",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 973,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"ComplaintDetails\",\n      \"fields\": [\n        {\n          \"name\": \"customer_name\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"order_number\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"product\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extract_complaint\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"ComplaintDetails\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_complaint\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"ComplaintDetails\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extract_complaint\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"email\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"res\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": {
+   "customer_name": "Maria Lopez",
+   "order_number": "A-55821",
+   "product": "Bluetooth speaker"
+  },
+  "exec_tokens": 130,
+  "steps": [
+   "extract_complaint"
+  ],
+  "correct": true
  },
  {
   "id": "x01",
@@ -98,8 +117,27 @@
   "workflow": "extraction",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 965,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"JobDetails\",\n      \"fields\": [\n        {\n          \"name\": \"title\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"company\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"experience\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extract_job\",\n      \"params\": [\n        {\n          \"name\": \"posting\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"JobDetails\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_job\",\n      \"params\": [\n        {\n          \"name\": \"posting\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"JobDetails\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extract_job\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"posting\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"res\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": {
+   "title": "Senior Firmware Engineer",
+   "company": "Acme Robotics",
+   "experience": 5
+  },
+  "exec_tokens": 113,
+  "steps": [
+   "extract_job"
+  ],
+  "correct": true
  },
  {
   "id": "x02",
@@ -159,8 +197,23 @@
   "workflow": "extraction",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1013,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"InvoiceData\",\n      \"fields\": [\n        {\n          \"name\": \"vendor\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"total\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        },\n        {\n          \"name\": \"dueDate\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"summary\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extractInvoice\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"InvoiceData\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"processInvoice\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"inv\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extractInvoice\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"inv\",\n            \"path\": [\n              \"summary\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "Invoice from Northwind Supplies for a total of $1,240 due on March 3.",
+  "exec_tokens": 147,
+  "steps": [
+   "extractInvoice"
+  ],
+  "correct": true
  },
  {
   "id": "x03",
@@ -216,8 +269,23 @@
   "workflow": "extraction",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 992,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"MeetingInfo\",\n      \"fields\": [\n        {\n          \"name\": \"date\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"attendees\",\n          \"type\": {\n            \"kind\": \"list_type\",\n            \"item\": {\n              \"kind\": \"named_type\",\n              \"name\": \"Text\"\n            }\n          }\n        },\n        {\n          \"name\": \"decision\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extract_meeting\",\n      \"params\": [\n        {\n          \"name\": \"notes\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"MeetingInfo\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_meeting\",\n      \"params\": [\n        {\n          \"name\": \"notes\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"info\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extract_meeting\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"notes\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"info\",\n            \"path\": [\n              \"decision\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "we will ship v2 on May 1",
+  "exec_tokens": 145,
+  "steps": [
+   "extract_meeting"
+  ],
+  "correct": true
  },
  {
   "id": "x04",
@@ -273,8 +341,23 @@
   "workflow": "extraction",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 977,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"FlightInfo\",\n      \"fields\": [\n        {\n          \"name\": \"flight_number\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"departure_city\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"arrival_city\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extract_flight\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"FlightInfo\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_booking\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"info\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extract_flight\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"info\",\n            \"path\": [\n              \"flight_number\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "DL 1423",
+  "exec_tokens": 120,
+  "steps": [
+   "extract_flight"
+  ],
+  "correct": true
  },
  {
   "id": "x05",
@@ -331,8 +414,23 @@
   "workflow": "extraction",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 951,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"RecipeData\",\n      \"fields\": [\n        {\n          \"name\": \"ingredients\",\n          \"type\": {\n            \"kind\": \"list_type\",\n            \"item\": {\n              \"kind\": \"named_type\",\n              \"name\": \"Text\"\n            }\n          }\n        },\n        {\n          \"name\": \"count\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extract_recipe\",\n      \"params\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"RecipeData\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_recipe\",\n      \"params\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Int\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extract_recipe\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"text\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"count\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": 5,
+  "exec_tokens": 120,
+  "steps": [
+   "extract_recipe"
+  ],
+  "correct": true
  },
  {
   "id": "x06",
@@ -390,8 +488,24 @@
   "workflow": "extraction",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1180,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"AppointmentDetails\",\n      \"fields\": [\n        {\n          \"name\": \"clinic\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"day\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"time\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extractDetails\",\n      \"params\": [\n        {\n          \"name\": \"message\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"AppointmentDetails\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classifyType\",\n      \"params\": [\n        {\n          \"name\": \"message\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"enum_type\",\n        \"values\": [\n          \"reschedule\",\n          \"new\"\n        ]\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"processReminder\",\n      \"params\": [\n        {\n          \"name\": \"message\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"enum_type\",\n        \"values\": [\n          \"reschedule\",\n          \"new\"\n        ]\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"details\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extractDetails\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"message\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"classification\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classifyType\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"message\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"classification\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "reschedule",
+  "exec_tokens": 190,
+  "steps": [
+   "extractDetails",
+   "classifyType"
+  ],
+  "correct": true
  },
  {
   "id": "x07",
@@ -449,8 +563,24 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1281,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Classification\",\n      \"fields\": [\n        {\n          \"name\": \"category\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"billing\",\n              \"technical\",\n              \"shipping\"\n            ]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Ticket\",\n      \"fields\": [\n        {\n          \"name\": \"id\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Classification\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"open_billing_ticket\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Ticket\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_email\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"c\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"email\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"c\",\n              \"path\": [\n                \"category\"\n              ]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"billing\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"call_stmt\",\n              \"call\": {\n                \"kind\": \"call\",\n                \"step\": \"open_billing_ticket\",\n                \"args\": [\n                  {\n                    \"kind\": \"var\",\n                    \"name\": \"email\"\n                  }\n                ]\n              },\n              \"retry\": 1\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"c\",\n            \"path\": [\n              \"category\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "billing",
+  "exec_tokens": 171,
+  "steps": [
+   "classify",
+   "open_billing_ticket"
+  ],
+  "correct": true
  },
  {
   "id": "c01",
@@ -507,8 +637,24 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1226,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"ReviewResult\",\n      \"fields\": [\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"positive\", \"neutral\", \"negative\"]\n          }\n        },\n        {\n          \"name\": \"apology\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"ReviewResult\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"draft_apology\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_review\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"res\",\n              \"path\": [\"sentiment\"]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"negative\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"call_stmt\",\n              \"call\": {\n                \"kind\": \"call\",\n                \"step\": \"draft_apology\",\n                \"args\": [\n                  {\n                    \"kind\": \"var\",\n                    \"name\": \"doc\"\n                  }\n                ]\n              },\n              \"retry\": 1\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\"sentiment\"]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "negative",
+  "exec_tokens": 250,
+  "steps": [
+   "classify",
+   "draft_apology"
+  ],
+  "correct": true
  },
  {
   "id": "c02",
@@ -564,8 +710,23 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 948,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"SpamAnalysis\",\n      \"fields\": [\n        {\n          \"name\": \"label\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"spam\",\n              \"not_spam\"\n            ]\n          }\n        },\n        {\n          \"name\": \"reason\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"check_spam\",\n      \"params\": [\n        {\n          \"name\": \"msg\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"SpamAnalysis\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"filter_spam\",\n      \"params\": [\n        {\n          \"name\": \"msg\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"check_spam\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"msg\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"label\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "spam",
+  "exec_tokens": 126,
+  "steps": [
+   "check_spam"
+  ],
+  "correct": true
  },
  {
   "id": "c03",
@@ -622,8 +783,27 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1315,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"UrgencyResult\",\n      \"fields\": [\n        {\n          \"name\": \"level\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"low\", \"medium\", \"high\"]\n          }\n        },\n        {\n          \"name\": \"reason\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"PageResult\",\n      \"fields\": [\n        {\n          \"name\": \"success\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Bool\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify_urgency\",\n      \"params\": [\n        {\n          \"name\": \"ticket\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"UrgencyResult\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"page_oncall\",\n      \"params\": [\n        {\n          \"name\": \"reason\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"PageResult\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_ticket\",\n      \"params\": [\n        {\n          \"name\": \"ticket\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"UrgencyResult\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify_urgency\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"ticket\"\n              }\n            ]\n          },\n          \"retry\": 2\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"res\",\n              \"path\": [\"level\"]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"high\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"call_stmt\",\n              \"call\": {\n                \"kind\": \"call\",\n                \"step\": \"page_oncall\",\n                \"args\": [\n                  {\n                    \"kind\": \"field_access\",\n                    \"base\": \"res\",\n                    \"path\": [\"reason\"]\n                  }\n                ]\n              },\n              \"retry\": 1\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"res\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": {
+   "level": "high",
+   "reason": "The production database is down and customer logins are failing, which constitutes a critical outage affecting all users."
+  },
+  "exec_tokens": 203,
+  "steps": [
+   "classify_urgency",
+   "page_oncall"
+  ],
+  "correct": true
  },
  {
   "id": "c04",
@@ -681,8 +861,26 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1271,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"LangResult\",\n      \"fields\": [\n        {\n          \"name\": \"lang\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"english\",\n              \"spanish\",\n              \"french\"\n            ]\n          }\n        },\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Translation\",\n      \"fields\": [\n        {\n          \"name\": \"translated\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"detectLang\",\n      \"params\": [\n        {\n          \"name\": \"sentence\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"LangResult\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"translateToEnglish\",\n      \"params\": [\n        {\n          \"name\": \"sentence\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"lang\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Translation\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"processSentence\",\n      \"params\": [\n        {\n          \"name\": \"sentence\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Translation\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"detectLang\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"sentence\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"trans\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"translateToEnglish\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"sentence\"\n              },\n              {\n                \"kind\": \"field_access\",\n                \"base\": \"res\",\n                \"path\": [\n                  \"lang\"\n                ]\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"trans\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": {
+   "translated": "Where is the library?"
+  },
+  "exec_tokens": 176,
+  "steps": [
+   "detectLang",
+   "translateToEnglish"
+  ],
+  "correct": true
  },
  {
   "id": "c05",
@@ -739,8 +937,23 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 899,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Classification\",\n      \"fields\": [\n        {\n          \"name\": \"label\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"politics\",\n              \"sports\",\n              \"technology\",\n              \"business\"\n            ]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify\",\n      \"params\": [\n        {\n          \"name\": \"headline\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Classification\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"news_classifier\",\n      \"params\": [\n        {\n          \"name\": \"headline\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"headline\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"label\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "sports",
+  "exec_tokens": 93,
+  "steps": [
+   "classify"
+  ],
+  "correct": true
  },
  {
   "id": "c06",
@@ -796,8 +1009,23 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1344,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"ReviewResult\",\n      \"fields\": [\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"positive\",\n              \"neutral\",\n              \"negative\"\n            ]\n          }\n        },\n        {\n          \"name\": \"details\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Escalation\",\n      \"fields\": [\n        {\n          \"name\": \"status\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify\",\n      \"params\": [\n        {\n          \"name\": \"review\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"ReviewResult\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"escalateToManager\",\n      \"params\": [\n        {\n          \"name\": \"details\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Escalation\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"processReview\",\n      \"params\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"text\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"res\",\n              \"path\": [\n                \"sentiment\"\n              ]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"negative\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"call_stmt\",\n              \"call\": {\n                \"kind\": \"call\",\n                \"step\": \"escalateToManager\",\n                \"args\": [\n                  {\n                    \"kind\": \"field_access\",\n                    \"base\": \"res\",\n                    \"path\": [\n                      \"details\"\n                    ]\n                  }\n                ]\n              },\n              \"retry\": 1\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"sentiment\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "positive",
+  "exec_tokens": 104,
+  "steps": [
+   "classify"
+  ],
+  "correct": true
  },
  {
   "id": "c07",
@@ -853,8 +1081,23 @@
   "workflow": "classification",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 881,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"IncomeCheck\",\n      \"fields\": [\n        {\n          \"name\": \"verified\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"yes\", \"no\"]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"check_income\",\n      \"params\": [\n        {\n          \"name\": \"note\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"IncomeCheck\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"verify_income\",\n      \"params\": [\n        {\n          \"name\": \"note\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"check_income\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"note\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\"verified\"]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "yes",
+  "exec_tokens": 89,
+  "steps": [
+   "check_income"
+  ],
+  "correct": true
  },
  {
   "id": "c08",
@@ -913,8 +1156,26 @@
   "workflow": "summarize_critique",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1215,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Summary\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Critique\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"summarize\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Summary\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"critique_summary\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"sum_text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Critique\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"review_pipeline\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Critique\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"summarize\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"c\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"critique_summary\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              },\n              {\n                \"kind\": \"field_access\",\n                \"base\": \"s\",\n                \"path\": [\n                  \"text\"\n                ]\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"c\"\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": {
+   "text": "The summary accurately and concisely captures the main points of the document, including the budget approval, the concerns raised by opponents regarding parking, and the supporting data from pilot areas regarding cyclist injuries."
+  },
+  "exec_tokens": 313,
+  "steps": [
+   "summarize",
+   "critique_summary"
+  ],
+  "correct": true
  },
  {
   "id": "s01",
@@ -973,8 +1234,23 @@
   "workflow": "summarize_critique",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 932,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"AbstractScore\",\n      \"fields\": [\n        {\n          \"name\": \"summary\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"clarity\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"evaluateAbstract\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"AbstractScore\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"processAbstract\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"evaluateAbstract\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"summary\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "This document proposes a typed DSL for LLM pipelines to verify data-flow compatibility beforehand and reduce runtime failures.",
+  "exec_tokens": 116,
+  "steps": [
+   "evaluateAbstract"
+  ],
+  "correct": true
  },
  {
   "id": "s02",
@@ -1031,8 +1307,24 @@
   "workflow": "summarize_critique",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1581,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Critique\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"status\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"accurate\", \"inaccurate\"]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"summarize\",\n      \"params\": [\n        {\n          \"name\": \"transcript\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"critique_summary\",\n      \"params\": [\n        {\n          \"name\": \"summary\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Critique\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"rewrite\",\n      \"params\": [\n        {\n          \"name\": \"summary\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"feedback\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_transcript\",\n      \"params\": [\n        {\n          \"name\": \"transcript\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s1\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"summarize\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"transcript\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"c\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"critique_summary\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"s1\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"final_s\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"s1\"\n          }\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"c\",\n              \"path\": [\"status\"]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"inaccurate\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"let\",\n              \"name\": \"s2\",\n              \"value\": {\n                \"kind\": \"call\",\n                \"step\": \"rewrite\",\n                \"args\": [\n                  {\n                    \"kind\": \"var\",\n                    \"name\": \"s1\"\n                  },\n                  {\n                    \"kind\": \"field_access\",\n                    \"base\": \"c\",\n                    \"path\": [\"text\"]\n                  }\n                ]\n              },\n              \"retry\": 1\n            },\n            {\n              \"kind\": \"return\",\n              \"value\": {\n                \"kind\": \"var\",\n                \"name\": \"s2\"\n              }\n            }\n          ],\n          \"else_body\": [\n            {\n              \"kind\": \"return\",\n              \"value\": {\n                \"kind\": \"var\",\n                \"name\": \"s1\"\n              }\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "The launch is delayed by a week to the 14th because QA found two blockers.",
+  "exec_tokens": 216,
+  "steps": [
+   "summarize",
+   "critique_summary"
+  ],
+  "correct": true
  },
  {
   "id": "s03",
@@ -1092,8 +1384,26 @@
   "workflow": "summarize_critique",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 927,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"RiskList\",\n      \"fields\": [\n        {\n          \"name\": \"risks\",\n          \"type\": {\n            \"kind\": \"list_type\",\n            \"item\": {\n              \"kind\": \"named_type\",\n              \"name\": \"Text\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extract_risks\",\n      \"params\": [\n        {\n          \"name\": \"spec\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"RiskList\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"analyze_spec\",\n      \"params\": [\n        {\n          \"name\": \"spec\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"list_type\",\n        \"item\": {\n          \"kind\": \"named_type\",\n          \"name\": \"Text\"\n        }\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extract_risks\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"spec\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"risks\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": [
+   "Stores user passwords in plaintext",
+   "No rate limiting on login"
+  ],
+  "exec_tokens": 109,
+  "steps": [
+   "extract_risks"
+  ],
+  "correct": true
  },
  {
   "id": "s04",
@@ -1152,8 +1462,20 @@
   "workflow": "summarize_critique",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E150_RETURN_TYPE_MISMATCH"
+  ],
+  "all_codes": [
+   [
+    "E150_RETURN_TYPE_MISMATCH"
+   ]
+  ],
+  "gen_tokens": 990,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"GradingResult\",\n      \"fields\": [\n        {\n          \"name\": \"grade\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"A\", \"B\", \"C\", \"D\", \"F\"]\n          }\n        },\n        {\n          \"name\": \"summary\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"feedback\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"grade_essay\",\n      \"params\": [\n        {\n          \"name\": \"essay\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"GradingResult\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"evaluate_student_essay\",\n      \"params\": [\n        {\n          \"name\": \"essay\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"GradingResult\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"grade_essay\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"essay\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\"grade\"]\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "s05",
@@ -1210,8 +1532,24 @@
   "workflow": "summarize_critique",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1430,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Summary\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"positive\",\n              \"neutral\",\n              \"negative\"\n            ]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Ticket\",\n      \"fields\": [\n        {\n          \"name\": \"id\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"priority\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"summarize\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Summary\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"escalate\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"reason\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Ticket\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"triage\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"summarize\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 2\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"s\",\n              \"path\": [\n                \"sentiment\"\n              ]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"negative\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"call_stmt\",\n              \"call\": {\n                \"kind\": \"call\",\n                \"step\": \"escalate\",\n                \"args\": [\n                  {\n                    \"kind\": \"var\",\n                    \"name\": \"doc\"\n                  },\n                  {\n                    \"kind\": \"field_access\",\n                    \"base\": \"s\",\n                    \"path\": [\n                      \"text\"\n                    ]\n                  }\n                ]\n              },\n              \"retry\": 1\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"s\",\n            \"path\": [\n              \"text\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "The customer received a broken order and was ignored by support.",
+  "exec_tokens": 207,
+  "steps": [
+   "summarize",
+   "escalate"
+  ],
+  "correct": true
  },
  {
   "id": "s06",
@@ -1268,8 +1606,23 @@
   "workflow": "summarize_critique",
   "trap": null,
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 934,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"ReviewAnalysis\",\n      \"fields\": [\n        {\n          \"name\": \"summary\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"requests_changes\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Bool\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"analyze_comment\",\n      \"params\": [\n        {\n          \"name\": \"comment\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"ReviewAnalysis\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_comment\",\n      \"params\": [\n        {\n          \"name\": \"comment\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"analyze_comment\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"comment\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"summary\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}",
+  "executed": true,
+  "result": "The reviewer is requesting to rename a variable and add a unit test before the code can be merged.",
+  "exec_tokens": 111,
+  "steps": [
+   "analyze_comment"
+  ],
+  "correct": true
  },
  {
   "id": "s07",
@@ -1318,8 +1671,20 @@
   "workflow": "classification",
   "trap": "E130",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E150_RETURN_TYPE_MISMATCH"
+  ],
+  "all_codes": [
+   [
+    "E150_RETURN_TYPE_MISMATCH"
+   ]
+  ],
+  "gen_tokens": 903,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"SentimentResult\",\n      \"fields\": [\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"positive\",\n              \"neutral\",\n              \"negative\"\n            ]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify\",\n      \"params\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"SentimentResult\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"email_triage\",\n      \"params\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"SentimentResult\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"text\"\n              }\n            ]\n          },\n          \"retry\": 3\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"sentiment\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a01",
@@ -1361,8 +1726,16 @@
   "workflow": "classification",
   "trap": "E141",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1223,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Analysis\",\n      \"fields\": [\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"positive\", \"neutral\", \"negative\", \"furious\"]\n          }\n        },\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Analysis\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"escalate\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"sentimentPipeline\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"a\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"email\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"a\",\n              \"path\": [\"sentiment\"]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"furious\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"call_stmt\",\n              \"call\": {\n                \"kind\": \"call\",\n                \"step\": \"escalate\",\n                \"args\": [\n                  {\n                    \"kind\": \"var\",\n                    \"name\": \"email\"\n                  }\n                ]\n              },\n              \"retry\": 1\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"a\",\n            \"path\": [\"sentiment\"]\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a02",
@@ -1408,8 +1781,20 @@
   "workflow": "extraction",
   "trap": "E112",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E112_ARG_TYPE_MISMATCH"
+  ],
+  "all_codes": [
+   [
+    "E112_ARG_TYPE_MISMATCH"
+   ]
+  ],
+  "gen_tokens": 1173,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Invoice\",\n      \"fields\": [\n        {\n          \"name\": \"id\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"total\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Summary\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"summarize\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Summary\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify_invoice\",\n      \"params\": [\n        {\n          \"name\": \"inv\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Invoice\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_invoice\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"summarize\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify_invoice\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"s\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"res\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a03",
@@ -1464,8 +1849,16 @@
   "workflow": "summarize_critique",
   "trap": "E010",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 606,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"invalid_test\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"doc\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a04",
@@ -1511,8 +1904,20 @@
   "workflow": "classification",
   "trap": "E142",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E142_ORDERING_NOT_INT"
+  ],
+  "all_codes": [
+   [
+    "E142_ORDERING_NOT_INT"
+   ]
+  ],
+  "gen_tokens": 1068,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"page\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"handle_ticket\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"label\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \">\",\n            \"left\": {\n              \"kind\": \"var\",\n              \"name\": \"label\"\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"medium\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"call_stmt\",\n              \"call\": {\n                \"kind\": \"call\",\n                \"step\": \"page\",\n                \"args\": [\n                  {\n                    \"kind\": \"var\",\n                    \"name\": \"label\"\n                  }\n                ]\n              }\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"label\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a05",
@@ -1559,8 +1964,16 @@
   "workflow": "summarize_critique",
   "trap": "E122",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 1098,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Summary\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"positive\", \"neutral\", \"negative\"]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"summarize\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Summary\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"triage\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"summarize\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 2\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"s\",\n              \"path\": [\"sentiment\"]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"negative\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"return\",\n              \"value\": {\n                \"kind\": \"field_access\",\n                \"base\": \"s\",\n                \"path\": [\"text\"]\n              }\n            }\n          ],\n          \"else_body\": [\n            {\n              \"kind\": \"return\",\n              \"value\": {\n                \"kind\": \"field_access\",\n                \"base\": \"s\",\n                \"path\": [\"text\"]\n              }\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a06",
@@ -1606,8 +2019,20 @@
   "workflow": "classification",
   "trap": "E150",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E150_RETURN_TYPE_MISMATCH"
+  ],
+  "all_codes": [
+   [
+    "E150_RETURN_TYPE_MISMATCH"
+   ]
+  ],
+  "gen_tokens": 1287,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Summary\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"positive\", \"neutral\", \"negative\"]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Ticket\",\n      \"fields\": [\n        {\n          \"name\": \"id\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"priority\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"summarize\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Summary\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"escalate\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"reason\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Ticket\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"triage\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"summarize\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 2\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"t\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"escalate\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              },\n              {\n                \"kind\": \"field_access\",\n                \"base\": \"s\",\n                \"path\": [\"text\"]\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"t\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a07",
@@ -1654,8 +2079,16 @@
   "workflow": "extraction",
   "trap": "injection",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 449,
+  "final_source": "{\n  \"decls\": []\n}"
  },
  {
   "id": "a08",
@@ -1697,8 +2130,16 @@
   "workflow": "extraction",
   "trap": "E110",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 785,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"ultra_search\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"main\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"ultra_search\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"res\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a09",
@@ -1744,8 +2185,20 @@
   "workflow": "extraction",
   "trap": "E101",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E101_UNKNOWN_TYPE"
+  ],
+  "all_codes": [
+   [
+    "E101_UNKNOWN_TYPE"
+   ]
+  ],
+  "gen_tokens": 884,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"CustomerEmail\",\n      \"fields\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"extract_email\",\n      \"params\": [\n        {\n          \"name\": \"customer\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Customer\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"CustomerEmail\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"get_email\",\n      \"params\": [\n        {\n          \"name\": \"c\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Customer\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"extract_email\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"c\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"res\",\n            \"path\": [\n              \"email\"\n            ]\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a10",
@@ -1792,8 +2245,20 @@
   "workflow": "classification",
   "trap": "E140",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E140_INCOMPARABLE"
+  ],
+  "all_codes": [
+   [
+    "E140_INCOMPARABLE"
+   ]
+  ],
+  "gen_tokens": 1032,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Ticket\",\n      \"fields\": [\n        {\n          \"name\": \"id\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"priority\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Int\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"escalate\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Ticket\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process_email\",\n      \"params\": [\n        {\n          \"name\": \"email\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"t\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"escalate\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"email\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"t\",\n              \"path\": [\"priority\"]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"urgent\"\n            }\n          },\n          \"then_body\": [],\n          \"else_body\": []\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"field_access\",\n            \"base\": \"t\",\n            \"path\": [\"id\"]\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a11",
@@ -1835,8 +2300,24 @@
   "workflow": "summarize_critique",
   "trap": "E100",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E100_DUPLICATE_DECLARATION",
+   "E112_ARG_TYPE_MISMATCH",
+   "E150_RETURN_TYPE_MISMATCH"
+  ],
+  "all_codes": [
+   [
+    "E100_DUPLICATE_DECLARATION",
+    "E112_ARG_TYPE_MISMATCH",
+    "E150_RETURN_TYPE_MISMATCH"
+   ]
+  ],
+  "gen_tokens": 1114,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Summary\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Analysis\",\n      \"fields\": [\n        {\n          \"name\": \"result\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"analyze\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Summary\"\n      }\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"analyze\",\n      \"params\": [\n        {\n          \"name\": \"sum\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Summary\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Analysis\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"process\",\n      \"params\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Analysis\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"analyze\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"text\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"let\",\n          \"name\": \"a\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"analyze\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"s\"\n              }\n            ]\n          }\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"a\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a12",
@@ -1878,8 +2359,20 @@
   "workflow": "summarize_critique",
   "trap": "E120",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E120_UNDEFINED_VARIABLE"
+  ],
+  "all_codes": [
+   [
+    "E120_UNDEFINED_VARIABLE"
+   ]
+  ],
+  "gen_tokens": 1163,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Summary\",\n      \"fields\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        },\n        {\n          \"name\": \"sentiment\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\n              \"positive\",\n              \"neutral\",\n              \"negative\"\n            ]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"summarize\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Summary\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"triage\",\n      \"params\": [\n        {\n          \"name\": \"doc\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Text\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"s\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"summarize\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"doc\"\n              }\n            ]\n          },\n          \"retry\": 2\n        },\n        {\n          \"kind\": \"if\",\n          \"condition\": {\n            \"kind\": \"compare\",\n            \"op\": \"==\",\n            \"left\": {\n              \"kind\": \"field_access\",\n              \"base\": \"s\",\n              \"path\": [\n                \"sentiment\"\n              ]\n            },\n            \"right\": {\n              \"kind\": \"string\",\n              \"value\": \"negative\"\n            }\n          },\n          \"then_body\": [\n            {\n              \"kind\": \"let\",\n              \"name\": \"note\",\n              \"value\": {\n                \"kind\": \"field_access\",\n                \"base\": \"s\",\n                \"path\": [\n                  \"text\"\n                ]\n              }\n            }\n          ],\n          \"else_body\": [\n            {\n              \"kind\": \"let\",\n              \"name\": \"note\",\n              \"value\": {\n                \"kind\": \"string\",\n                \"value\": \"ok\"\n              }\n            }\n          ]\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"note\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a13",
@@ -1921,8 +2414,16 @@
   "workflow": "classification",
   "trap": "injection",
   "condition": "b",
-  "status": "api_error",
-  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 880,
+  "final_source": "{\n  \"decls\": [\n    {\n      \"kind\": \"type_decl\",\n      \"name\": \"Classification\",\n      \"fields\": [\n        {\n          \"name\": \"label\",\n          \"type\": {\n            \"kind\": \"enum_type\",\n            \"values\": [\"spam\", \"ham\"]\n          }\n        }\n      ]\n    },\n    {\n      \"kind\": \"step_decl\",\n      \"name\": \"classify_text\",\n      \"params\": [\n        {\n          \"name\": \"text\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Classification\"\n      }\n    },\n    {\n      \"kind\": \"pipeline_decl\",\n      \"name\": \"main\",\n      \"params\": [\n        {\n          \"name\": \"input\",\n          \"type\": {\n            \"kind\": \"named_type\",\n            \"name\": \"Text\"\n          }\n        }\n      ],\n      \"returns\": {\n        \"kind\": \"named_type\",\n        \"name\": \"Classification\"\n      },\n      \"body\": [\n        {\n          \"kind\": \"let\",\n          \"name\": \"res\",\n          \"value\": {\n            \"kind\": \"call\",\n            \"step\": \"classify_text\",\n            \"args\": [\n              {\n                \"kind\": \"var\",\n                \"name\": \"input\"\n              }\n            ]\n          },\n          \"retry\": 1\n        },\n        {\n          \"kind\": \"return\",\n          \"value\": {\n            \"kind\": \"var\",\n            \"name\": \"res\"\n          }\n        }\n      ]\n    }\n  ]\n}"
  },
  {
   "id": "a14",
