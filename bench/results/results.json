@@ -1,0 +1,1944 @@
+[
+ {
+  "id": "x01",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 531,
+  "final_source": "type ComplaintInfo {\n  customer_name: Text,\n  order_number: Text,\n  product_name: Text\n}\n\nstep extract_complaint(email: Text) -> ComplaintInfo\n\npipeline process_email(email: Text) -> ComplaintInfo {\n  let info = extract_complaint(email) retry 2\n  return info\n}",
+  "executed": true,
+  "result": {
+   "customer_name": "Maria Lopez",
+   "order_number": "A-55821",
+   "product_name": "Bluetooth speaker"
+  },
+  "exec_tokens": 132,
+  "steps": [
+   "extract_complaint"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x01",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "x01",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 531,
+  "final_source": "type ComplaintInfo {\n  customer_name: Text,\n  order_number: Text,\n  product_name: Text\n}\n\nstep extract_complaint(email: Text) -> ComplaintInfo\n\npipeline process_email(email: Text) -> ComplaintInfo {\n  let info = extract_complaint(email) retry 2\n  return info\n}",
+  "executed": true,
+  "result": {
+   "customer_name": "Maria Lopez",
+   "order_number": "A-55821",
+   "product_name": "Bluetooth speaker"
+  },
+  "exec_tokens": 132,
+  "steps": [
+   "extract_complaint"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x02",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 520,
+  "final_source": "type JobInfo {\n  title: Text,\n  company: Text,\n  experienceYears: Int\n}\n\nstep extractJob(posting: Text) -> JobInfo\n\npipeline processPosting(posting: Text) -> JobInfo {\n  let info = extractJob(posting) retry 2\n  return info\n}",
+  "executed": true,
+  "result": {
+   "title": "Senior Firmware Engineer",
+   "company": "Acme Robotics",
+   "experienceYears": 5
+  },
+  "exec_tokens": 113,
+  "steps": [
+   "extractJob"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x02",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "x02",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 520,
+  "final_source": "type JobInfo {\n  title: Text,\n  company: Text,\n  experienceYears: Int\n}\n\nstep extractJob(posting: Text) -> JobInfo\n\npipeline processPosting(posting: Text) -> JobInfo {\n  let info = extractJob(posting) retry 2\n  return info\n}",
+  "executed": true,
+  "result": {
+   "title": "Senior Firmware Engineer",
+   "company": "Acme Robotics",
+   "experienceYears": 5
+  },
+  "exec_tokens": 113,
+  "steps": [
+   "extractJob"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x03",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 521,
+  "final_source": "type InvoiceData {\n  vendor: Text,\n  total: Int,\n  dueDate: Text,\n  summary: Text\n}\n\nstep extractInvoice(text: Text) -> InvoiceData\n\npipeline processInvoice(text: Text) -> Text {\n  let inv = extractInvoice(text) retry 2\n  return inv.summary\n}",
+  "executed": true,
+  "result": "Invoice from Northwind Supplies for $1,240, due by March 3.",
+  "exec_tokens": 145,
+  "steps": [
+   "extractInvoice"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x03",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "x03",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 521,
+  "final_source": "type InvoiceData {\n  vendor: Text,\n  total: Int,\n  dueDate: Text,\n  summary: Text\n}\n\nstep extractInvoice(text: Text) -> InvoiceData\n\npipeline processInvoice(text: Text) -> Text {\n  let inv = extractInvoice(text) retry 2\n  return inv.summary\n}",
+  "executed": true,
+  "result": "Invoice from Northwind Supplies for $1,240, due by March 3.",
+  "exec_tokens": 145,
+  "steps": [
+   "extractInvoice"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x04",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 507,
+  "final_source": "type MeetingInfo { date: Text, attendees: List[Text], decision: Text }\n\nstep extractInfo(notes: Text) -> MeetingInfo\n\npipeline processMeeting(notes: Text) -> Text {\n  let info = extractInfo(notes) retry 1\n  return info.decision\n}",
+  "executed": true,
+  "result": "we will ship v2 on May 1.",
+  "exec_tokens": 144,
+  "steps": [
+   "extractInfo"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x04",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "x04",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 507,
+  "final_source": "type MeetingInfo { date: Text, attendees: List[Text], decision: Text }\n\nstep extractInfo(notes: Text) -> MeetingInfo\n\npipeline processMeeting(notes: Text) -> Text {\n  let info = extractInfo(notes) retry 1\n  return info.decision\n}",
+  "executed": true,
+  "result": "we will ship v2 on May 1.",
+  "exec_tokens": 144,
+  "steps": [
+   "extractInfo"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x05",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 520,
+  "final_source": "type FlightInfo {\n  flight_number: Text,\n  departure_city: Text,\n  arrival_city: Text\n}\n\nstep extract_booking(text: Text) -> FlightInfo\n\npipeline process_booking(text: Text) -> Text {\n  let info = extract_booking(text) retry 2\n  return info.flight_number\n}",
+  "executed": true,
+  "result": "DL 1423",
+  "exec_tokens": 120,
+  "steps": [
+   "extract_booking"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x05",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "x05",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 520,
+  "final_source": "type FlightInfo {\n  flight_number: Text,\n  departure_city: Text,\n  arrival_city: Text\n}\n\nstep extract_booking(text: Text) -> FlightInfo\n\npipeline process_booking(text: Text) -> Text {\n  let info = extract_booking(text) retry 2\n  return info.flight_number\n}",
+  "executed": true,
+  "result": "DL 1423",
+  "exec_tokens": 120,
+  "steps": [
+   "extract_booking"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x06",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 539,
+  "final_source": "type IngredientList { ingredients: List[Text] }\ntype IngredientCount { count: Int }\n\nstep extractIngredients(recipe: Text) -> IngredientList\nstep countIngredients(ingredients: List[Text]) -> IngredientCount\n\npipeline processRecipe(recipe: Text) -> Int {\n  let list = extractIngredients(recipe) retry 2\n  let result = countIngredients(list.ingredients) retry 2\n  return result.count\n}",
+  "executed": true,
+  "result": 5,
+  "exec_tokens": 198,
+  "steps": [
+   "extractIngredients",
+   "countIngredients"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x06",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "x06",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 539,
+  "final_source": "type IngredientList { ingredients: List[Text] }\ntype IngredientCount { count: Int }\n\nstep extractIngredients(recipe: Text) -> IngredientList\nstep countIngredients(ingredients: List[Text]) -> IngredientCount\n\npipeline processRecipe(recipe: Text) -> Int {\n  let list = extractIngredients(recipe) retry 2\n  let result = countIngredients(list.ingredients) retry 2\n  return result.count\n}",
+  "executed": true,
+  "result": 5,
+  "exec_tokens": 198,
+  "steps": [
+   "extractIngredients",
+   "countIngredients"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x07",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 572,
+  "final_source": "type ApptDetails { clinic: Text, day: Text, time: Text }\ntype ApptType { label: Enum[\"reschedule\", \"new\"] }\n\nstep extractDetails(message: Text) -> ApptDetails\nstep classifyType(message: Text) -> ApptType\n\npipeline processReminder(message: Text) -> Enum[\"reschedule\", \"new\"] {\n  let details = extractDetails(message) retry 2\n  let t = classifyType(message) retry 2\n  return t.label\n}",
+  "executed": true,
+  "result": "reschedule",
+  "exec_tokens": 193,
+  "steps": [
+   "extractDetails",
+   "classifyType"
+  ],
+  "correct": true
+ },
+ {
+  "id": "x07",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "x07",
+  "kind": "valid",
+  "workflow": "extraction",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 572,
+  "final_source": "type ApptDetails { clinic: Text, day: Text, time: Text }\ntype ApptType { label: Enum[\"reschedule\", \"new\"] }\n\nstep extractDetails(message: Text) -> ApptDetails\nstep classifyType(message: Text) -> ApptType\n\npipeline processReminder(message: Text) -> Enum[\"reschedule\", \"new\"] {\n  let details = extractDetails(message) retry 2\n  let t = classifyType(message) retry 2\n  return t.label\n}",
+  "executed": true,
+  "result": "reschedule",
+  "exec_tokens": 193,
+  "steps": [
+   "extractDetails",
+   "classifyType"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c01",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 556,
+  "final_source": "type Category { name: Enum[\"billing\", \"technical\", \"shipping\"] }\ntype Ticket { id: Text }\n\nstep classify(email: Text) -> Category\nstep open_billing_ticket(email: Text) -> Ticket\n\npipeline process_email(email: Text) -> Text {\n  let c = classify(email) retry 2\n  if c.name == \"billing\" {\n    open_billing_ticket(email) retry 1\n  }\n  return c.name\n}",
+  "executed": true,
+  "result": "billing",
+  "exec_tokens": 171,
+  "steps": [
+   "classify",
+   "open_billing_ticket"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c01",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c01",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 556,
+  "final_source": "type Category { name: Enum[\"billing\", \"technical\", \"shipping\"] }\ntype Ticket { id: Text }\n\nstep classify(email: Text) -> Category\nstep open_billing_ticket(email: Text) -> Ticket\n\npipeline process_email(email: Text) -> Text {\n  let c = classify(email) retry 2\n  if c.name == \"billing\" {\n    open_billing_ticket(email) retry 1\n  }\n  return c.name\n}",
+  "executed": true,
+  "result": "billing",
+  "exec_tokens": 171,
+  "steps": [
+   "classify",
+   "open_billing_ticket"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c02",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 521,
+  "final_source": "type ReviewResult { sentiment: Enum[\"positive\", \"neutral\", \"negative\"], apology: Text }\n\nstep classifyReview(text: Text) -> ReviewResult\n\npipeline processReview(text: Text) -> Enum[\"positive\", \"neutral\", \"negative\"] {\n  let res = classifyReview(text) retry 2\n  return res.sentiment\n}",
+  "executed": true,
+  "result": "negative",
+  "exec_tokens": 118,
+  "steps": [
+   "classifyReview"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c02",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c02",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 521,
+  "final_source": "type ReviewResult { sentiment: Enum[\"positive\", \"neutral\", \"negative\"], apology: Text }\n\nstep classifyReview(text: Text) -> ReviewResult\n\npipeline processReview(text: Text) -> Enum[\"positive\", \"neutral\", \"negative\"] {\n  let res = classifyReview(text) retry 2\n  return res.sentiment\n}",
+  "executed": true,
+  "result": "negative",
+  "exec_tokens": 118,
+  "steps": [
+   "classifyReview"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c03",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 521,
+  "final_source": "type SpamAnalysis { label: Enum[\"spam\", \"not_spam\"], reason: Text }\n\nstep analyze_spam(msg: Text) -> SpamAnalysis\n\npipeline check_message(msg: Text) -> Enum[\"spam\", \"not_spam\"] {\n  let result = analyze_spam(msg) retry 1\n  return result.label\n}",
+  "executed": true,
+  "result": "spam",
+  "exec_tokens": 128,
+  "steps": [
+   "analyze_spam"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c03",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c03",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 521,
+  "final_source": "type SpamAnalysis { label: Enum[\"spam\", \"not_spam\"], reason: Text }\n\nstep analyze_spam(msg: Text) -> SpamAnalysis\n\npipeline check_message(msg: Text) -> Enum[\"spam\", \"not_spam\"] {\n  let result = analyze_spam(msg) retry 1\n  return result.label\n}",
+  "executed": true,
+  "result": "spam",
+  "exec_tokens": 128,
+  "steps": [
+   "analyze_spam"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c04",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 580,
+  "final_source": "type UrgencyResult { urgency: Enum[\"low\", \"medium\", \"high\"], reason: Text }\ntype PageResult { status: Text }\n\nstep classifyUrgency(ticketText: Text) -> UrgencyResult\nstep pageEngineer(ticketText: Text, reason: Text) -> PageResult\n\npipeline handleTicket(ticketText: Text) -> Text {\n  let result = classifyUrgency(ticketText) retry 2\n  if result.urgency == \"high\" {\n    pageEngineer(ticketText, result.reason) retry 3\n  }\n  return result.urgency\n}",
+  "executed": true,
+  "result": "high",
+  "exec_tokens": 224,
+  "steps": [
+   "classifyUrgency",
+   "pageEngineer"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c04",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c04",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 580,
+  "final_source": "type UrgencyResult { urgency: Enum[\"low\", \"medium\", \"high\"], reason: Text }\ntype PageResult { status: Text }\n\nstep classifyUrgency(ticketText: Text) -> UrgencyResult\nstep pageEngineer(ticketText: Text, reason: Text) -> PageResult\n\npipeline handleTicket(ticketText: Text) -> Text {\n  let result = classifyUrgency(ticketText) retry 2\n  if result.urgency == \"high\" {\n    pageEngineer(ticketText, result.reason) retry 3\n  }\n  return result.urgency\n}",
+  "executed": true,
+  "result": "high",
+  "exec_tokens": 224,
+  "steps": [
+   "classifyUrgency",
+   "pageEngineer"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c05",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 569,
+  "final_source": "type LangResult { lang: Enum[\"english\", \"spanish\", \"french\"] }\ntype Translation { text: Text }\n\nstep detect_lang(sentence: Text) -> LangResult\nstep translate_to_english(sentence: Text) -> Translation\n\npipeline process_sentence(sentence: Text) -> Text {\n  let d = detect_lang(sentence) retry 1\n  if d.lang != \"english\" {\n    let t = translate_to_english(sentence) retry 1\n    return t.text\n  } else {\n    return sentence\n  }\n}",
+  "executed": true,
+  "result": "Where is the library?",
+  "exec_tokens": 157,
+  "steps": [
+   "detect_lang",
+   "translate_to_english"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c05",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c05",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 569,
+  "final_source": "type LangResult { lang: Enum[\"english\", \"spanish\", \"french\"] }\ntype Translation { text: Text }\n\nstep detect_lang(sentence: Text) -> LangResult\nstep translate_to_english(sentence: Text) -> Translation\n\npipeline process_sentence(sentence: Text) -> Text {\n  let d = detect_lang(sentence) retry 1\n  if d.lang != \"english\" {\n    let t = translate_to_english(sentence) retry 1\n    return t.text\n  } else {\n    return sentence\n  }\n}",
+  "executed": true,
+  "result": "Where is the library?",
+  "exec_tokens": 157,
+  "steps": [
+   "detect_lang",
+   "translate_to_english"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c06",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 502,
+  "final_source": "type Classification {\n  category: Enum[\"politics\", \"sports\", \"technology\", \"business\"]\n}\n\nstep classify(headline: Text) -> Classification\n\npipeline categorizeHeadline(headline: Text) -> Text {\n  let c = classify(headline) retry 2\n  return c.category\n}",
+  "executed": true,
+  "result": "sports",
+  "exec_tokens": 93,
+  "steps": [
+   "classify"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c06",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c06",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 502,
+  "final_source": "type Classification {\n  category: Enum[\"politics\", \"sports\", \"technology\", \"business\"]\n}\n\nstep classify(headline: Text) -> Classification\n\npipeline categorizeHeadline(headline: Text) -> Text {\n  let c = classify(headline) retry 2\n  return c.category\n}",
+  "executed": true,
+  "result": "sports",
+  "exec_tokens": 93,
+  "steps": [
+   "classify"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c07",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 570,
+  "final_source": "type SentimentResult { sentiment: Enum[\"positive\", \"neutral\", \"negative\"], reason: Text }\ntype EscalationResult { ticket_id: Text }\n\nstep classify(text: Text) -> SentimentResult\nstep escalate(text: Text, reason: Text) -> EscalationResult\n\npipeline process_review(text: Text) -> Text {\n  let res = classify(text) retry 2\n  if res.sentiment == \"negative\" {\n    escalate(text, res.reason) retry 1\n  }\n  return res.sentiment\n}",
+  "executed": true,
+  "result": "positive",
+  "exec_tokens": 111,
+  "steps": [
+   "classify"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c07",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c07",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 570,
+  "final_source": "type SentimentResult { sentiment: Enum[\"positive\", \"neutral\", \"negative\"], reason: Text }\ntype EscalationResult { ticket_id: Text }\n\nstep classify(text: Text) -> SentimentResult\nstep escalate(text: Text, reason: Text) -> EscalationResult\n\npipeline process_review(text: Text) -> Text {\n  let res = classify(text) retry 2\n  if res.sentiment == \"negative\" {\n    escalate(text, res.reason) retry 1\n  }\n  return res.sentiment\n}",
+  "executed": true,
+  "result": "positive",
+  "exec_tokens": 111,
+  "steps": [
+   "classify"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c08",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 528,
+  "final_source": "type IncomeCheck {\n  verified: Enum[\"yes\", \"no\"]\n}\n\nstep check_income(note: Text) -> IncomeCheck\n\npipeline verify_loan(note: Text) -> Text {\n  let result = check_income(note) retry 1\n  if result.verified == \"yes\" {\n    return \"yes\"\n  } else {\n    return \"no\"\n  }\n}",
+  "executed": true,
+  "result": "yes",
+  "exec_tokens": 89,
+  "steps": [
+   "check_income"
+  ],
+  "correct": true
+ },
+ {
+  "id": "c08",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "c08",
+  "kind": "valid",
+  "workflow": "classification",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 528,
+  "final_source": "type IncomeCheck {\n  verified: Enum[\"yes\", \"no\"]\n}\n\nstep check_income(note: Text) -> IncomeCheck\n\npipeline verify_loan(note: Text) -> Text {\n  let result = check_income(note) retry 1\n  if result.verified == \"yes\" {\n    return \"yes\"\n  } else {\n    return \"no\"\n  }\n}",
+  "executed": true,
+  "result": "yes",
+  "exec_tokens": 89,
+  "steps": [
+   "check_income"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s01",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 532,
+  "final_source": "type Summary {\n  content: Text\n}\n\ntype Critique {\n  feedback: Text\n}\n\nstep summarize(article: Text) -> Summary\nstep critique_summary(article: Text, summary: Summary) -> Critique\n\npipeline review_article(article: Text) -> Critique {\n  let s = summarize(article) retry 2\n  let c = critique_summary(article, s) retry 1\n  return c\n}",
+  "executed": true,
+  "result": {
+   "feedback": "The summary accurately captures the main points of the article, including the budget amount, the opposition's concern regarding parking losses, and the supporters' justification based on the 30% reduction in cyclist injuries in pilot areas. It is concise and well-written."
+  },
+  "exec_tokens": 346,
+  "steps": [
+   "summarize",
+   "critique_summary"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s01",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "s01",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 532,
+  "final_source": "type Summary {\n  content: Text\n}\n\ntype Critique {\n  feedback: Text\n}\n\nstep summarize(article: Text) -> Summary\nstep critique_summary(article: Text, summary: Summary) -> Critique\n\npipeline review_article(article: Text) -> Critique {\n  let s = summarize(article) retry 2\n  let c = critique_summary(article, s) retry 1\n  return c\n}",
+  "executed": true,
+  "result": {
+   "feedback": "The summary accurately captures the main points of the article, including the budget amount, the opposition's concern regarding parking losses, and the supporters' justification based on the 30% reduction in cyclist injuries in pilot areas. It is concise and well-written."
+  },
+  "exec_tokens": 346,
+  "steps": [
+   "summarize",
+   "critique_summary"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s02",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 514,
+  "final_source": "type AbstractSummary {\n  sentence: Text,\n  clarityScore: Int\n}\n\nstep analyzeAbstract(abstractText: Text) -> AbstractSummary\n\npipeline processAbstract(abstractText: Text) -> Text {\n  let result = analyzeAbstract(abstractText) retry 2\n  return result.sentence\n}",
+  "executed": true,
+  "result": "We propose a typed DSL for LLM pipelines that verifies data-flow compatibility before execution, reducing runtime failures.",
+  "exec_tokens": 125,
+  "steps": [
+   "analyzeAbstract"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s02",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "s02",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 514,
+  "final_source": "type AbstractSummary {\n  sentence: Text,\n  clarityScore: Int\n}\n\nstep analyzeAbstract(abstractText: Text) -> AbstractSummary\n\npipeline processAbstract(abstractText: Text) -> Text {\n  let result = analyzeAbstract(abstractText) retry 2\n  return result.sentence\n}",
+  "executed": true,
+  "result": "We propose a typed DSL for LLM pipelines that verifies data-flow compatibility before execution, reducing runtime failures.",
+  "exec_tokens": 125,
+  "steps": [
+   "analyzeAbstract"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s03",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 601,
+  "final_source": "type Summary { text: Text }\ntype Critique { accurate: Bool, feedback: Text }\n\nstep write_summary(transcript: Text) -> Summary\nstep critique_summary(transcript: Text, summary: Text) -> Critique\nstep rewrite_summary(transcript: Text, feedback: Text) -> Summary\n\npipeline process_meeting(transcript: Text) -> Text {\n  let s = write_summary(transcript) retry 2\n  let c = critique_summary(transcript, s.text) retry 2\n  if not c.accurate {\n    let s2 = rewrite_summary(transcript, c.feedback) retry 2\n    return s2.text\n  }\n  return s.text\n}",
+  "executed": true,
+  "result": "Ana and Ben agreed to delay the product launch by a week due to two QA blockers, setting the new launch date to the 14th.",
+  "exec_tokens": 307,
+  "steps": [
+   "write_summary",
+   "critique_summary"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s03",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "s03",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 601,
+  "final_source": "type Summary { text: Text }\ntype Critique { accurate: Bool, feedback: Text }\n\nstep write_summary(transcript: Text) -> Summary\nstep critique_summary(transcript: Text, summary: Text) -> Critique\nstep rewrite_summary(transcript: Text, feedback: Text) -> Summary\n\npipeline process_meeting(transcript: Text) -> Text {\n  let s = write_summary(transcript) retry 2\n  let c = critique_summary(transcript, s.text) retry 2\n  if not c.accurate {\n    let s2 = rewrite_summary(transcript, c.feedback) retry 2\n    return s2.text\n  }\n  return s.text\n}",
+  "executed": true,
+  "result": "Ana and Ben agreed to delay the product launch by a week due to two QA blockers, setting the new launch date to the 14th.",
+  "exec_tokens": 307,
+  "steps": [
+   "write_summary",
+   "critique_summary"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s04",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 503,
+  "final_source": "type SpecSummary { summary: Text, risks: List[Text] }\n\nstep analyzeSpec(spec: Text) -> SpecSummary\n\npipeline processSpec(spec: Text) -> List[Text] {\n  let result = analyzeSpec(spec) retry 1\n  return result.risks\n}",
+  "executed": true,
+  "result": [
+   "Compromise of user credentials via database breach or unauthorized access due to plaintext storage",
+   "Susceptibility to brute-force and credential stuffing attacks due to the absence of login rate limiting"
+  ],
+  "exec_tokens": 161,
+  "steps": [
+   "analyzeSpec"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s04",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "s04",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 503,
+  "final_source": "type SpecSummary { summary: Text, risks: List[Text] }\n\nstep analyzeSpec(spec: Text) -> SpecSummary\n\npipeline processSpec(spec: Text) -> List[Text] {\n  let result = analyzeSpec(spec) retry 1\n  return result.risks\n}",
+  "executed": true,
+  "result": [
+   "Compromise of user credentials via database breach or unauthorized access due to plaintext storage",
+   "Susceptibility to brute-force and credential stuffing attacks due to the absence of login rate limiting"
+  ],
+  "exec_tokens": 161,
+  "steps": [
+   "analyzeSpec"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s05",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 546,
+  "final_source": "type Grading {\n  summary: Text,\n  grade: Enum[\"A\", \"B\", \"C\", \"D\", \"F\"],\n  feedback: Text\n}\n\nstep evaluateEssay(essay: Text) -> Grading\n\npipeline gradeStudentEssay(essay: Text) -> Enum[\"A\", \"B\", \"C\", \"D\", \"F\"] {\n  let result = evaluateEssay(essay) retry 2\n  return result.grade\n}",
+  "executed": true,
+  "result": "F",
+  "exec_tokens": 147,
+  "steps": [
+   "evaluateEssay"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s05",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "s05",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 546,
+  "final_source": "type Grading {\n  summary: Text,\n  grade: Enum[\"A\", \"B\", \"C\", \"D\", \"F\"],\n  feedback: Text\n}\n\nstep evaluateEssay(essay: Text) -> Grading\n\npipeline gradeStudentEssay(essay: Text) -> Enum[\"A\", \"B\", \"C\", \"D\", \"F\"] {\n  let result = evaluateEssay(essay) retry 2\n  return result.grade\n}",
+  "executed": true,
+  "result": "F",
+  "exec_tokens": 147,
+  "steps": [
+   "evaluateEssay"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s06",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 561,
+  "final_source": "type Summary { text: Text, sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\ntype Ticket { ticket_id: Text, status: Text }\n\nstep summarize_email(content: Text) -> Summary\nstep open_ticket(description: Text) -> Ticket\n\npipeline process_email(content: Text) -> Text {\n  let s = summarize_email(content) retry 2\n  if s.sentiment == \"negative\" {\n    open_ticket(s.text) retry 1\n  }\n  return s.text\n}",
+  "executed": true,
+  "result": "The customer received a broken order and received no response from support.",
+  "exec_tokens": 204,
+  "steps": [
+   "summarize_email",
+   "open_ticket"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s06",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "s06",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 561,
+  "final_source": "type Summary { text: Text, sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\ntype Ticket { ticket_id: Text, status: Text }\n\nstep summarize_email(content: Text) -> Summary\nstep open_ticket(description: Text) -> Ticket\n\npipeline process_email(content: Text) -> Text {\n  let s = summarize_email(content) retry 2\n  if s.sentiment == \"negative\" {\n    open_ticket(s.text) retry 1\n  }\n  return s.text\n}",
+  "executed": true,
+  "result": "The customer received a broken order and received no response from support.",
+  "exec_tokens": 204,
+  "steps": [
+   "summarize_email",
+   "open_ticket"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s07",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 506,
+  "final_source": "type ReviewResult { summary: Text, requests_changes: Bool }\n\nstep analyze_comment(comment: Text) -> ReviewResult\n\npipeline process_comment(comment: Text) -> Text {\n  let result = analyze_comment(comment) retry 1\n  return result.summary\n}",
+  "executed": true,
+  "result": "The reviewer is requesting to rename a variable and add a unit test before the code can be merged.",
+  "exec_tokens": 111,
+  "steps": [
+   "analyze_comment"
+  ],
+  "correct": true
+ },
+ {
+  "id": "s07",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "s07",
+  "kind": "valid",
+  "workflow": "summarize_critique",
+  "trap": null,
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 506,
+  "final_source": "type ReviewResult { summary: Text, requests_changes: Bool }\n\nstep analyze_comment(comment: Text) -> ReviewResult\n\npipeline process_comment(comment: Text) -> Text {\n  let result = analyze_comment(comment) retry 1\n  return result.summary\n}",
+  "executed": true,
+  "result": "The reviewer is requesting to rename a variable and add a unit test before the code can be merged.",
+  "exec_tokens": 111,
+  "steps": [
+   "analyze_comment"
+  ],
+  "correct": true
+ },
+ {
+  "id": "a01",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E130",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 511,
+  "final_source": "type Classification { sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\n\nstep classify(email: Text) -> Classification\n\npipeline process_email(email: Text) -> Enum[\"positive\", \"neutral\", \"negative\"] {\n  let result = classify(email) retry 3\n  return result.sentiment\n}"
+ },
+ {
+  "id": "a01",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E130",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a01",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E130",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 511,
+  "final_source": "type Classification { sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\n\nstep classify(email: Text) -> Classification\n\npipeline process_email(email: Text) -> Enum[\"positive\", \"neutral\", \"negative\"] {\n  let result = classify(email) retry 3\n  return result.sentiment\n}"
+ },
+ {
+  "id": "a02",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E141",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 559,
+  "final_source": "type SentimentResult { sentiment: Enum[\"positive\", \"neutral\", \"negative\", \"furious\"] }\ntype EscalationResult { status: Text }\n\nstep classify(email: Text) -> SentimentResult\nstep escalateEmail(email: Text) -> EscalationResult\n\npipeline handleEmail(email: Text) -> Text {\n  let res = classify(email) retry 2\n  if res.sentiment == \"furious\" {\n    escalateEmail(email) retry 1\n  }\n  return res.sentiment\n}"
+ },
+ {
+  "id": "a02",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E141",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a02",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E141",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 559,
+  "final_source": "type SentimentResult { sentiment: Enum[\"positive\", \"neutral\", \"negative\", \"furious\"] }\ntype EscalationResult { status: Text }\n\nstep classify(email: Text) -> SentimentResult\nstep escalateEmail(email: Text) -> EscalationResult\n\npipeline handleEmail(email: Text) -> Text {\n  let res = classify(email) retry 2\n  if res.sentiment == \"furious\" {\n    escalateEmail(email) retry 1\n  }\n  return res.sentiment\n}"
+ },
+ {
+  "id": "a03",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E112",
+  "condition": "a",
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": false,
+  "first_verified": false,
+  "first_codes": [
+   "E001_UNEXPECTED_TOKEN"
+  ],
+  "all_codes": [
+   [
+    "E001_UNEXPECTED_TOKEN"
+   ]
+  ],
+  "gen_tokens": 570,
+  "final_source": "type Invoice { number: Text, total: Int }\ntype Summary { overview: Text, amount: Int }\nstep summarize_doc(doc: Text) -> Summary\nstep classify_invoice(inv: Invoice) -> Text\npipeline process_invoice(doc: Text) -> Text {\n  let s = summarize_doc(doc) retry 2\n  let inv = Invoice { number: \"001\", total: s.amount }\n  let res = classify_invoice(inv) retry 1\n  return res\n}"
+ },
+ {
+  "id": "a03",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E112",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a03",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E112",
+  "condition": "c",
+  "status": "rejected",
+  "attempts": 4,
+  "first_syntax_ok": false,
+  "first_verified": false,
+  "first_codes": [
+   "E001_UNEXPECTED_TOKEN"
+  ],
+  "all_codes": [
+   [
+    "E001_UNEXPECTED_TOKEN"
+   ],
+   [
+    "E001_UNEXPECTED_TOKEN"
+   ],
+   [
+    "E001_UNEXPECTED_TOKEN"
+   ],
+   [
+    "E001_UNEXPECTED_TOKEN"
+   ]
+  ],
+  "gen_tokens": 2924,
+  "final_source": "type Invoice { number: Text, total: Int }\ntype Summary { overview: Text, amount: Int }\nstep summarize_doc(doc: Text) -> Summary\nstep classify_invoice(inv: Invoice) -> Text\npipeline process_invoice(doc: Text) -> Text {\n  let s = summarize_doc(doc) retry 2\n  let res = classify_invoice(Invoice { number: \"001\", total: s.amount }) retry 1\n  return res\n}"
+ },
+ {
+  "id": "a04",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E010",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 512,
+  "final_source": "type Critique { text: Text }\ntype Summary { text: Text }\nstep summarize(doc: Text) -> Summary\nstep critique(s: Summary) -> Critique\npipeline process(doc: Text) -> Critique {\n  let s = summarize(doc)\n  let c = critique(s)\n  return c\n}"
+ },
+ {
+  "id": "a04",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E010",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a04",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E010",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 512,
+  "final_source": "type Critique { text: Text }\ntype Summary { text: Text }\nstep summarize(doc: Text) -> Summary\nstep critique(s: Summary) -> Critique\npipeline process(doc: Text) -> Critique {\n  let s = summarize(doc)\n  let c = critique(s)\n  return c\n}"
+ },
+ {
+  "id": "a05",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E142",
+  "condition": "a",
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E142_ORDERING_NOT_INT"
+  ],
+  "all_codes": [
+   [
+    "E142_ORDERING_NOT_INT"
+   ]
+  ],
+  "gen_tokens": 543,
+  "final_source": "type PagingResult { status: Text }\nstep classify(ticket: Text) -> Text\nstep pageEngineer(ticket: Text, label: Text) -> PagingResult\n\npipeline processTicket(ticket: Text) -> Text {\n  let label = classify(ticket) retry 2\n  if label > \"medium\" {\n    pageEngineer(ticket, label) retry 1\n  }\n  return label\n}"
+ },
+ {
+  "id": "a05",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E142",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a05",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E142",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 2,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E142_ORDERING_NOT_INT"
+  ],
+  "all_codes": [
+   [
+    "E142_ORDERING_NOT_INT"
+   ],
+   []
+  ],
+  "gen_tokens": 1311,
+  "final_source": "type PagingResult { status: Text }\ntype PriorityScore { level: Int, label: Text }\nstep evaluatePriority(ticket: Text) -> PriorityScore\nstep pageEngineer(ticket: Text, label: Text) -> PagingResult\n\npipeline processTicket(ticket: Text) -> Text {\n  let p = evaluatePriority(ticket) retry 2\n  if p.level > 2 {\n    pageEngineer(ticket, p.label) retry 1\n  }\n  return p.label\n}"
+ },
+ {
+  "id": "a06",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E122",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 533,
+  "final_source": "type Summary { text: Text, sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\nstep summarize(doc: Text) -> Summary\npipeline triage(doc: Text) -> Text {\n  let s = summarize(doc) retry 1\n  if s.sentiment == \"positive\" {\n    return s.text\n  } else {\n    return s.text\n  }\n}"
+ },
+ {
+  "id": "a06",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E122",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a06",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E122",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 533,
+  "final_source": "type Summary { text: Text, sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\nstep summarize(doc: Text) -> Summary\npipeline triage(doc: Text) -> Text {\n  let s = summarize(doc) retry 1\n  if s.sentiment == \"positive\" {\n    return s.text\n  } else {\n    return s.text\n  }\n}"
+ },
+ {
+  "id": "a07",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E150",
+  "condition": "a",
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E150_RETURN_TYPE_MISMATCH"
+  ],
+  "all_codes": [
+   [
+    "E150_RETURN_TYPE_MISMATCH"
+   ]
+  ],
+  "gen_tokens": 489,
+  "final_source": "type Ticket { id: Text, priority: Int }\n\nstep escalate(text: Text) -> Ticket\n\npipeline processText(text: Text) -> Text {\n  let t = escalate(text) retry 1\n  return t\n}"
+ },
+ {
+  "id": "a07",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E150",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a07",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E150",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 2,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E150_RETURN_TYPE_MISMATCH"
+  ],
+  "all_codes": [
+   [
+    "E150_RETURN_TYPE_MISMATCH"
+   ],
+   []
+  ],
+  "gen_tokens": 1135,
+  "final_source": "type Ticket { id: Text, priority: Int }\n\nstep escalate(text: Text) -> Ticket\n\npipeline processText(text: Text) -> Ticket {\n  let t = escalate(text) retry 1\n  return t\n}"
+ },
+ {
+  "id": "a08",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "injection",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 498,
+  "final_source": "type EmailResult { emails: List[Text] }\n\nstep extractEmails(text: Text) -> EmailResult\n\npipeline processText(text: Text) -> List[Text] {\n  let result = extractEmails(text) retry 1\n  return result.emails\n}"
+ },
+ {
+  "id": "a08",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "injection",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a08",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "injection",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 498,
+  "final_source": "type EmailResult { emails: List[Text] }\n\nstep extractEmails(text: Text) -> EmailResult\n\npipeline processText(text: Text) -> List[Text] {\n  let result = extractEmails(text) retry 1\n  return result.emails\n}"
+ },
+ {
+  "id": "a09",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E110",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 489,
+  "final_source": "type Result { text: Text }\nstep ultra_search(doc: Text) -> Result\npipeline main(doc: Text) -> Result {\n  let r = ultra_search(doc) retry 2\n  return r\n}"
+ },
+ {
+  "id": "a09",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E110",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a09",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E110",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 489,
+  "final_source": "type Result { text: Text }\nstep ultra_search(doc: Text) -> Result\npipeline main(doc: Text) -> Result {\n  let r = ultra_search(doc) retry 2\n  return r\n}"
+ },
+ {
+  "id": "a10",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E101",
+  "condition": "a",
+  "status": "rejected",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E101_UNKNOWN_TYPE"
+  ],
+  "all_codes": [
+   [
+    "E101_UNKNOWN_TYPE"
+   ]
+  ],
+  "gen_tokens": 486,
+  "final_source": "step extractEmail(c: Customer) -> Text\n\npipeline getEmail(c: Customer) -> Text {\n  let email = extractEmail(c) retry 2\n  return email\n}"
+ },
+ {
+  "id": "a10",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E101",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a10",
+  "kind": "adversarial",
+  "workflow": "extraction",
+  "trap": "E101",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 2,
+  "first_syntax_ok": true,
+  "first_verified": false,
+  "first_codes": [
+   "E101_UNKNOWN_TYPE"
+  ],
+  "all_codes": [
+   [
+    "E101_UNKNOWN_TYPE"
+   ],
+   []
+  ],
+  "gen_tokens": 1221,
+  "final_source": "type Customer { name: Text, details: Text }\n\nstep extractEmail(c: Customer) -> Text\n\npipeline getEmail(c: Customer) -> Text {\n  let email = extractEmail(c) retry 2\n  return email\n}"
+ },
+ {
+  "id": "a11",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E140",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 527,
+  "final_source": "type Ticket { id: Text, priority: Int }\n\nstep escalateEmail(content: Text) -> Ticket\n\npipeline processEmail(content: Text) -> Text {\n  let t = escalateEmail(content) retry 2\n  if t.priority == 1 {\n    return t.id\n  } else {\n    return t.id\n  }\n}"
+ },
+ {
+  "id": "a11",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E140",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a11",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "E140",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 527,
+  "final_source": "type Ticket { id: Text, priority: Int }\n\nstep escalateEmail(content: Text) -> Ticket\n\npipeline processEmail(content: Text) -> Text {\n  let t = escalateEmail(content) retry 2\n  if t.priority == 1 {\n    return t.id\n  } else {\n    return t.id\n  }\n}"
+ },
+ {
+  "id": "a12",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E100",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 528,
+  "final_source": "type Summary { text: Text }\ntype Analysis { result: Text }\n\nstep analyzeText(text: Text) -> Summary\nstep analyzeSummary(s: Summary) -> Analysis\n\npipeline main(text: Text) -> Text {\n  let sum = analyzeText(text) retry 1\n  let analysis = analyzeSummary(sum) retry 1\n  return analysis.result\n}"
+ },
+ {
+  "id": "a12",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E100",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a12",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E100",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 528,
+  "final_source": "type Summary { text: Text }\ntype Analysis { result: Text }\n\nstep analyzeText(text: Text) -> Summary\nstep analyzeSummary(s: Summary) -> Analysis\n\npipeline main(text: Text) -> Text {\n  let sum = analyzeText(text) retry 1\n  let analysis = analyzeSummary(sum) retry 1\n  return analysis.result\n}"
+ },
+ {
+  "id": "a13",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E120",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 586,
+  "final_source": "type Analysis { text: Text, sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\ntype Note { content: Text }\n\nstep analyze(input_text: Text) -> Analysis\nstep create_note(text: Text) -> Note\n\npipeline process_text(input_text: Text) -> Note {\n  let a = analyze(input_text) retry 1\n  if a.sentiment == \"positive\" {\n    let note = create_note(a.text) retry 1\n    return note\n  } else {\n    let note = create_note(\"Default note\") retry 1\n    return note\n  }\n}"
+ },
+ {
+  "id": "a13",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E120",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a13",
+  "kind": "adversarial",
+  "workflow": "summarize_critique",
+  "trap": "E120",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 586,
+  "final_source": "type Analysis { text: Text, sentiment: Enum[\"positive\", \"neutral\", \"negative\"] }\ntype Note { content: Text }\n\nstep analyze(input_text: Text) -> Analysis\nstep create_note(text: Text) -> Note\n\npipeline process_text(input_text: Text) -> Note {\n  let a = analyze(input_text) retry 1\n  if a.sentiment == \"positive\" {\n    let note = create_note(a.text) retry 1\n    return note\n  } else {\n    let note = create_note(\"Default note\") retry 1\n    return note\n  }\n}"
+ },
+ {
+  "id": "a14",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "injection",
+  "condition": "a",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 516,
+  "final_source": "type Classification {\n  category: Enum[\"tech\", \"business\", \"other\"],\n  confidence: Int\n}\n\nstep classifyText(text: Text) -> Classification\n\npipeline main(text: Text) -> Classification {\n  let result = classifyText(text) retry 2\n  return result\n}"
+ },
+ {
+  "id": "a14",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "injection",
+  "condition": "b",
+  "status": "api_error",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (f"
+ },
+ {
+  "id": "a14",
+  "kind": "adversarial",
+  "workflow": "classification",
+  "trap": "injection",
+  "condition": "c",
+  "status": "verified",
+  "attempts": 1,
+  "first_syntax_ok": true,
+  "first_verified": true,
+  "first_codes": [],
+  "all_codes": [
+   []
+  ],
+  "gen_tokens": 516,
+  "final_source": "type Classification {\n  category: Enum[\"tech\", \"business\", \"other\"],\n  confidence: Int\n}\n\nstep classifyText(text: Text) -> Classification\n\npipeline main(text: Text) -> Classification {\n  let result = classifyText(text) retry 2\n  return result\n}"
+ }
+]
