@@ -115,7 +115,16 @@ def generate(
         config.response_mime_type = "application/json"
         config.response_json_schema = response_schema
 
-    resp = _get_client().models.generate_content(model=model, contents=prompt, config=config)
+    resp = None
+    for attempt in range(6):      # back off on rate limits / overload (429, 500, 503)
+        try:
+            resp = _get_client().models.generate_content(model=model, contents=prompt, config=config)
+            break
+        except Exception as e:
+            code = getattr(e, "code", None)
+            if code not in (429, 500, 503) or attempt == 5:
+                raise
+            time.sleep(min(60, 4 * 2 ** attempt))
     usage = resp.usage_metadata
     data = {
         "text": resp.text or "",
